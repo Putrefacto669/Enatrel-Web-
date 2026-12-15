@@ -1,0 +1,42 @@
+# Cabeceras para Cloudflare Pages
+# https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
+
+# Panel: nunca en buscadores ni en caché (las reglas que coinciden se suman,
+# por eso no se repite ninguna cabecera entre bloques)
+/admin*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/noticia*
+  X-Robots-Tag: noindex
+
+# Fotos: una semana en caché
+/assets/img/*
+  Cache-Control: public, max-age=604800
+
+# CSS/JS llevan ?v= en el HTML, se pueden cachear un día
+/assets/cms/admin.css
+  Cache-Control: public, max-age=86400
+/assets/cms/admin.js
+  Cache-Control: public, max-age=86400
+/assets/cms/article.css
+  Cache-Control: public, max-age=86400
+/assets/cms/cms.js
+  Cache-Control: public, max-age=86400
+/assets/cms/public.js
+  Cache-Control: public, max-age=86400
+/styles.css
+  Cache-Control: public, max-age=86400
+/script.js
+  Cache-Control: public, max-age=86400
+
+# Configuración: siempre la versión más reciente
+/assets/cms/config.js
+  Cache-Control: no-cache
