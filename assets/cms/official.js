@@ -143,3 +143,74 @@
     }
   ]);
 })();
+
+/* =========================================================================
+   Fichas de proyectos de transmisión (no aparecen en el listado de noticias).
+   Datos: página «Inversiones ejecutadas» y notas de prensa de enatrel.gob.ni.
+   ========================================================================= */
+window.ENATREL_PROJECTS = [
+  {
+    id: "linea-costa-caribe-norte",
+    source: "official",
+    sourceURL: "https://www.enatrel.gob.ni/inversiones-ejecutadas/",
+    sourceText: "Fuente: «Inversiones ejecutadas», portal de ENATREL.",
+    title: "Línea de transmisión Costa Caribe Norte",
+    date: "",
+    category: "Proyecto · Transmisión",
+    coverURL: "assets/img/proyecto-torres-liniero.jpg",
+    coverAlt: "Imagen referencial: torres de transmisión de celosía con un liniero trabajando en altura.",
+    tags: ["Transmisión", "Subestaciones", "CaribeNorte"],
+    summary: "Obra ejecutada con fondos propios de ENATREL que interconecta la Costa Caribe Norte con 208 km de línea de transmisión, dos nuevas subestaciones y red para llegar a Waspam.",
+    body: `
+      <h2>Ficha del proyecto</h2>
+      <ul>
+        <li><strong>Estado:</strong> ejecutado</li>
+        <li><strong>Ubicación:</strong> Costa Caribe Norte (RACCN)</li>
+        <li><strong>Inversión:</strong> US$ 45.49 millones</li>
+        <li><strong>Financiamiento:</strong> fondos propios de ENATREL</li>
+      </ul>
+      <h2>Alcances</h2>
+      <ul>
+        <li>Construcción de 208 km de línea de transmisión.</li>
+        <li>Construcción de la Subestación Rosita.</li>
+        <li>Construcción de la Subestación Bilwi.</li>
+        <li>150 km de red de distribución para interconectar Waspam.</li>
+      </ul>
+      <h2>Operación de la línea</h2>
+      <p>La línea interconecta las subestaciones Mulukukú, Siuna, Rosita y Bilwi. Por la longitud de sus tramos, ENATREL instaló en 2023 un reactor de 10 MVAR en la Subestación Matiguás para estabilizar la tensión en la zona.</p>
+      <p><a href="noticia.html?nota=reactor-matiguas">Leer la nota sobre el reactor de Matiguás</a> · <a href="index.html#mapa">Ver el trazo en el mapa</a></p>`,
+    status: "published"
+  },
+  {
+    id: "subestacion-carlos-fonseca",
+    source: "official",
+    sourceURL: "https://www.enatrel.gob.ni/inversiones-ejecutadas/",
+    sourceText: "Fuente: «Inversiones ejecutadas» y nota «Avanza construcción de Subestación Carlos Fonseca», portal de ENATREL.",
+    title: "Subestación Carlos Fonseca 138 kV",
+    date: "",
+    category: "Proyecto · Subestación",
+    coverURL: "assets/img/proyecto-subestacion-patio.jpg",
+    coverAlt: "Imagen referencial: técnicos de ENATREL trabajando en equipos de patio de una subestación.",
+    tags: ["Transmisión", "Subestaciones", "Managua"],
+    summary: "Nueva subestación de 138 kV en El Crucero, Managua, con ampliaciones en San Rafael del Sur, Villa El Carmen y Ticuantepe III y sus líneas de interconexión.",
+    body: `
+      <h2>Ficha del proyecto</h2>
+      <ul>
+        <li><strong>Estado:</strong> ejecutado</li>
+        <li><strong>Ubicación:</strong> municipio de El Crucero, Managua (comunidad Montefresco)</li>
+        <li><strong>Inversión:</strong> US$ 16.73 millones</li>
+        <li><strong>Financiamiento:</strong> Kexim Bank La India y fondos propios de ENATREL (según la fuente)</li>
+        <li><strong>Transformador de potencia:</strong> 30 MVA</li>
+      </ul>
+      <h2>Alcances</h2>
+      <ul>
+        <li>Construcción de la nueva Subestación Carlos Fonseca en 138 kV.</li>
+        <li>Ampliación de las subestaciones San Rafael del Sur, Villa El Carmen y Ticuantepe III.</li>
+        <li>Construcción de líneas de transmisión de interconexión.</li>
+      </ul>
+      <h2>Construcción</h2>
+      <p>La obra incluyó dos edificios de control y de celdas, bases para los equipos de patio, muros perimetrales y fachada, y la instalación de pórticos, red de tierra y blindaje. Su diseño contempla la conexión futura con la nueva Subestación Ticuantepe I.</p>
+      <p><a href="https://www.enatrel.gob.ni/avanza-construccion-de-subestacion-carlos-fonseca/" target="_blank" rel="noopener">Nota sobre el avance de la obra (2021) ↗</a> · <a href="index.html#mapa">Ver en el mapa</a></p>`,
+    status: "published"
+  }
+];

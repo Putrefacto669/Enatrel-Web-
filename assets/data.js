@@ -12,7 +12,7 @@ window.ENATREL_DATA = {
       name: "Subestación Carlos Fonseca 138 kV", place: "El Crucero, Managua",
       coords: [11.99, -86.31], kpi: "US$ 16.73 M",
       desc: "Nueva subestación y ampliación de SE San Rafael del Sur, Villa El Carmen y Ticuantepe III.",
-      url: "https://www.enatrel.gob.ni/inversiones-ejecutadas/"
+      url: "noticia.html?proyecto=subestacion-carlos-fonseca"
     },
     {
       id: "se-aeropuerto", type: "transmision",
@@ -33,14 +33,14 @@ window.ENATREL_DATA = {
       name: "Subestación Rosita", place: "Rosita, RACCN",
       coords: [13.927, -84.403], kpi: "Caribe Norte",
       desc: "Parte del proyecto de 208 km de línea de transmisión en la Costa Caribe Norte (US$ 45.49 M).",
-      url: "https://www.enatrel.gob.ni/inversiones-ejecutadas/"
+      url: "noticia.html?proyecto=linea-costa-caribe-norte"
     },
     {
       id: "se-bilwi", type: "transmision",
       name: "Subestación Bilwi", place: "Bilwi, RACCN",
       coords: [14.033, -83.389], kpi: "Caribe Norte",
       desc: "Parte del proyecto Costa Caribe Norte, que incluye 150 km de red para interconectar Waspam.",
-      url: "https://www.enatrel.gob.ni/inversiones-ejecutadas/"
+      url: "noticia.html?proyecto=linea-costa-caribe-norte"
     },
 
     // --- Electrificación (notas de prensa, diciembre 2026) --------------

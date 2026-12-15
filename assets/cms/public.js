@@ -122,8 +122,10 @@
     if (!host) return;
     const params = new URLSearchParams(location.search);
     const nota = params.get("nota");
-    if (nota) {
-      const n = (window.ENATREL_OFFICIAL || []).find(x => x.id === nota);
+    const proyecto = params.get("proyecto");
+    if (nota || proyecto) {
+      const list = nota ? (window.ENATREL_OFFICIAL || []) : (window.ENATREL_PROJECTS || []);
+      const n = list.find(x => x.id === (nota || proyecto));
       if (!n) { host.innerHTML = `<div class="npage__state"><h1 class="h3">Noticia no encontrada</h1><a class="btn btn--primary" href="index.html#noticias">Ir a noticias</a></div>`; return; }
       document.title = `${n.title} — ENATREL`;
       const md = $('meta[name="description"]');

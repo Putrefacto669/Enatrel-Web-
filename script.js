@@ -369,7 +369,7 @@
               <p class="pop__name">${p.name}</p>
               <p class="pop__loc">${p.place}</p>
               <p class="pop__desc">${p.desc}</p>
-              <a href="${p.url}" ${isExternal ? 'target="_blank" rel="noopener"' : ""}>${isExternal ? "Ver fuente oficial ↗" : p.url.startsWith("noticia") ? "Leer la nota →" : "Ver contacto"}</a>
+              <a href="${p.url}" ${isExternal ? 'target="_blank" rel="noopener"' : ""}>${isExternal ? "Ver fuente oficial ↗" : p.url.includes("proyecto=") ? "Ver el proyecto →" : p.url.startsWith("noticia") ? "Leer la nota →" : "Ver contacto"}</a>
             </div>`, { maxWidth: 260 });
         m.on("click", () => setActive(p.id, false));
         m.addTo(map);

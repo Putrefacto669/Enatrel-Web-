@@ -208,7 +208,9 @@
         const el = document.createElement(tag);
         if (tag === "A") {
           const href = (n.getAttribute("href") || "").trim();
-          if (/^(https?:|mailto:|#)/i.test(href)) el.setAttribute("href", href);
+          // http(s), mailto, anclas y rutas internas sin esquema; nada de javascript:, data:, etc.
+          const scheme = href.match(/^([a-z][a-z0-9+.-]*):/i);
+          if (href && (!scheme || /^(https?|mailto)$/i.test(scheme[1])) && !/^\/\//.test(href)) el.setAttribute("href", href);
           else { walk(n, to); continue; }
         }
         walk(n, el);
@@ -321,7 +323,7 @@
         <header class="art__head">
           <p class="art__meta">
             <span class="art__cat">${escapeHTML(post.category || "Noticias")}</span>
-            <time datetime="${escapeHTML(post.date || "")}">${fmtDate(post.date)}</time>
+            ${post.date ? `<time datetime="${escapeHTML(post.date)}">${fmtDate(post.date)}</time>` : ""}
             <span>${readingMinutes(post)} min de lectura</span>
           </p>
           <h1 class="art__title">${escapeHTML(post.title || "Sin título")}</h1>
@@ -330,7 +332,7 @@
         ${coverURL ? `<figure class="art__cover"><img src="${coverURL}" alt="${escapeHTML(post.coverAlt || "")}"></figure>` : ""}
         <div class="art__body">${sanitize(post.body)}</div>
         <footer class="art__foot">
-          ${post.sourceURL ? `<p class="art__source">Fuente: nota de prensa publicada por ENATREL. <a href="${escapeHTML(post.sourceURL)}" target="_blank" rel="noopener">Ver la nota original ↗</a></p>` : ""}
+          ${post.sourceURL ? `<p class="art__source">${escapeHTML(post.sourceText || "Fuente: nota de prensa publicada por ENATREL.")} <a href="${escapeHTML(post.sourceURL)}" target="_blank" rel="noopener">${post.sourceText ? "Ver la fuente ↗" : "Ver la nota original ↗"}</a></p>` : ""}
           ${tags ? `<ul class="art__tags" aria-label="Hashtags">${tags}</ul>` : ""}
           <div class="art__share" aria-label="Compartir">
             <span>Compartir</span>
