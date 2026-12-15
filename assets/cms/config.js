@@ -6,6 +6,6 @@
    (Supabase → Project Settings → API). NUNCA la clave service_role.
    ========================================================================= */
 window.ENATREL_CMS_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://ywlqqtqovnkxmttkmcxq.supabase.co",
+  supabaseAnonKey: "sb_publishable_NYMg3yzbHjdYW1a4ZJyE-w_TdmuF9DX"
 };
