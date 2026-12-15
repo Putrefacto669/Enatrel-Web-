@@ -76,6 +76,8 @@
   // Convierte cada nota en el mismo formato que usan las noticias del panel
   window.ENATREL_OFFICIAL = notes.map(n => ({
     id: n.slug,
+    slug: n.slug,
+    kind: "news",
     source: "official",
     sourceURL: n.source,
     title: n.title,
@@ -101,6 +103,8 @@
   })).concat([
     {
       id: "subestacion-aeropuerto",
+      slug: "subestacion-aeropuerto",
+      kind: "news",
       source: "official",
       sourceURL: "https://www.enatrel.gob.ni/entra-en-servicio-subestacion-aeropuerto/",
       title: "Entra en servicio la Subestación Aeropuerto",
@@ -124,6 +128,8 @@
     },
     {
       id: "reactor-matiguas",
+      slug: "reactor-matiguas",
+      kind: "news",
       source: "official",
       sourceURL: "https://www.enatrel.gob.ni/enatrel-garantiza-transporte-de-la-energia-en-el-caribe-norte/",
       title: "ENATREL instala reactor de 10 MVAR para el transporte de energía en el Caribe Norte",
@@ -151,12 +157,14 @@
 window.ENATREL_PROJECTS = [
   {
     id: "linea-costa-caribe-norte",
+    slug: "linea-costa-caribe-norte",
+    kind: "project",
     source: "official",
     sourceURL: "https://www.enatrel.gob.ni/inversiones-ejecutadas/",
     sourceText: "Fuente: «Inversiones ejecutadas», portal de ENATREL.",
     title: "Línea de transmisión Costa Caribe Norte",
     date: "",
-    category: "Proyecto · Transmisión",
+    category: "Transmisión",
     coverURL: "assets/img/proyecto-torres-liniero.jpg",
     coverAlt: "Imagen referencial: torres de transmisión de celosía con un liniero trabajando en altura.",
     tags: ["Transmisión", "Subestaciones", "CaribeNorte"],
@@ -183,12 +191,14 @@ window.ENATREL_PROJECTS = [
   },
   {
     id: "subestacion-carlos-fonseca",
+    slug: "subestacion-carlos-fonseca",
+    kind: "project",
     source: "official",
     sourceURL: "https://www.enatrel.gob.ni/inversiones-ejecutadas/",
     sourceText: "Fuente: «Inversiones ejecutadas» y nota «Avanza construcción de Subestación Carlos Fonseca», portal de ENATREL.",
     title: "Subestación Carlos Fonseca 138 kV",
     date: "",
-    category: "Proyecto · Subestación",
+    category: "Transmisión",
     coverURL: "assets/img/proyecto-subestacion-patio.jpg",
     coverAlt: "Imagen referencial: técnicos de ENATREL trabajando en equipos de patio de una subestación.",
     tags: ["Transmisión", "Subestaciones", "Managua"],

@@ -46,12 +46,15 @@
   const toRow = p => ({
     id: p.id, title: p.title || "", summary: p.summary || "", body: p.body || "",
     category: p.category || "", cover: p.cover || null, cover_alt: p.coverAlt || "",
-    tags: p.tags || [], status: p.status || "draft", date: p.date, author_name: p.author || ""
+    tags: p.tags || [], status: p.status || "draft", date: p.date || todayISO(), author_name: p.author || "",
+    kind: p.kind === "project" ? "project" : "news", slug: p.slug || null,
+    source_url: p.sourceURL || "", source_text: p.sourceText || ""
   });
   const fromRow = r => r && ({
     id: r.id, title: r.title, summary: r.summary, body: r.body, category: r.category,
     cover: r.cover, coverAlt: r.cover_alt, tags: r.tags || [], status: r.status, date: r.date,
-    author: r.author_name, created: Date.parse(r.created_at), updated: Date.parse(r.updated_at)
+    author: r.author_name, created: Date.parse(r.created_at), updated: Date.parse(r.updated_at),
+    kind: r.kind || "news", slug: r.slug || "", sourceURL: r.source_url || "", sourceText: r.source_text || ""
   });
   const mediaFromRow = r => ({ id: r.id, kind: r.kind, type: r.type, name: r.name, size: Number(r.size) || 0, width: r.width, height: r.height, created: Date.parse(r.created_at) });
 
@@ -322,8 +325,8 @@
       <article class="art">
         <header class="art__head">
           <p class="art__meta">
-            <span class="art__cat">${escapeHTML(post.category || "Noticias")}</span>
-            ${post.date ? `<time datetime="${escapeHTML(post.date)}">${fmtDate(post.date)}</time>` : ""}
+            <span class="art__cat">${post.kind === "project" ? "Proyecto · " : ""}${escapeHTML(post.category || "Noticias")}</span>
+            ${post.date && post.kind !== "project" ? `<time datetime="${escapeHTML(post.date)}">${fmtDate(post.date)}</time>` : ""}
             <span>${readingMinutes(post)} min de lectura</span>
           </p>
           <h1 class="art__title">${escapeHTML(post.title || "Sin título")}</h1>
@@ -357,7 +360,11 @@
   const local = {
     allPosts: () => run("posts", "readonly", s => s.getAll()).then(r => r || []),
     getPost: id => run("posts", "readonly", s => s.get(id)),
-    putPost: post => run("posts", "readwrite", s => s.put(post)),
+    getBySlug: async slug => (await local.allPosts()).find(p => p.slug === slug) || null,
+    putPost: async post => {
+      if (post.slug && (await local.allPosts()).some(p => p.slug === post.slug && p.id !== post.id)) throw new Error("Esa dirección corta ya la usa otra entrada.");
+      return run("posts", "readwrite", s => s.put(post));
+    },
     deletePost: id => run("posts", "readwrite", s => s.delete(id)),
     allMedia: () => run("media", "readonly", s => s.getAll()).then(r => r || []),
     deleteMedia: async id => {
@@ -373,7 +380,16 @@
       if (window.supabase) { const { data, error } = await sb().from("posts").select("*").eq("id", id).maybeSingle(); fail(error); return fromRow(data); }
       const rows = await rest(`posts?id=eq.${id}&select=*`); return fromRow(rows[0]);
     },
-    putPost: async post => { const { error } = await sb().from("posts").upsert(toRow(post)); fail(error, "No se pudo guardar."); },
+    getBySlug: async slug => {
+      if (!/^[a-z0-9-]{3,80}$/.test(slug || "")) return null;
+      if (window.supabase) { const { data, error } = await sb().from("posts").select("*").eq("slug", slug).maybeSingle(); fail(error); return fromRow(data); }
+      const rows = await rest(`posts?slug=eq.${slug}&select=*`); return fromRow(rows[0]);
+    },
+    putPost: async post => {
+      const { error } = await sb().from("posts").upsert(toRow(post));
+      if (error && /posts_slug_key|duplicate key/i.test(error.message)) throw new Error("Esa dirección corta ya la usa otra entrada.");
+      fail(error, "No se pudo guardar.");
+    },
     deletePost: async id => { const { error } = await sb().from("posts").delete().eq("id", id); fail(error); },
     allMedia: async () => { const { data, error } = await sb().from("media").select("*").order("created_at", { ascending: false }); fail(error); return data.map(mediaFromRow); },
     deleteMedia: async id => {
@@ -439,6 +455,9 @@
     auth,
     allPosts: () => store.allPosts(),
     getPost: id => store.getPost(id),
+    getBySlug: slug => store.getBySlug(slug),
+    slugify: s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80),
     savePost: async post => {
       post.body = sanitize(post.body);
       post.updated = Date.now();

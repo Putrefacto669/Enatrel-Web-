@@ -257,3 +257,8 @@ body.adm { background: var(--gray-50); min-height: 100vh; }
 .ed__more:hover { border-color: var(--blue-600); color: var(--blue-600); background: var(--blue-100); }
 
 .pill--warn { background: #FFF4D1; color: #8A6200; }
+
+.view__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.import-note { margin: -8px 0 20px; padding: 14px 16px; border-radius: var(--radius); background: var(--blue-100); color: var(--navy-900); font-size: var(--fs-sm); display: grid; gap: 8px; }
+.import-note progress { width: 100%; height: 6px; accent-color: var(--blue-600); }
+.pill--proj { background: var(--navy-900); color: #fff; }

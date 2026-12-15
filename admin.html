@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=2">
   <link rel="stylesheet" href="assets/cms/article.css?v=3">
-  <link rel="stylesheet" href="assets/cms/admin.css?v=4">
+  <link rel="stylesheet" href="assets/cms/admin.css?v=5">
 </head>
 <body class="adm">
 
@@ -101,8 +101,12 @@
           <p class="eyebrow">Contenido</p>
           <h1 id="list-title" class="view__title">Noticias</h1>
         </div>
-        <a class="btn btn--primary" href="#/nueva"><svg class="ico"><use href="#a-plus"/></svg>Nueva noticia</a>
+        <div class="view__actions">
+          <button type="button" class="btn btn--outline" id="import-btn" hidden><svg class="ico"><use href="#a-upload"/></svg>Importar contenido inicial</button>
+          <a class="btn btn--primary" href="#/nueva"><svg class="ico"><use href="#a-plus"/></svg>Nueva noticia</a>
+        </div>
       </header>
+      <div class="import-note" id="import-note" hidden></div>
       <div class="list-tools">
         <label class="search"><span class="sr-only">Buscar noticias</span><input type="search" id="list-q" placeholder="Buscar por título o hashtag"></label>
         <div class="seg" role="group" aria-label="Filtrar por estado">
@@ -189,6 +193,30 @@
             <div class="field">
               <label for="ed-cat">Categoría</label>
               <select id="ed-cat"></select>
+            </div>
+            <div class="field">
+              <label for="ed-kind">Tipo</label>
+              <select id="ed-kind">
+                <option value="news">Noticia (sale en Noticias)</option>
+                <option value="project">Ficha de proyecto</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ed-slug">Dirección corta <small>(opcional)</small></label>
+              <input id="ed-slug" maxlength="80" placeholder="ej. subestacion-aeropuerto" autocomplete="off" spellcheck="false" aria-describedby="ed-slug-help">
+              <p class="panel__help" id="ed-slug-help">Solo minúsculas, números y guiones. Se genera del título al publicar si la deja vacía.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel__title">Fuente</h2>
+            <div class="field">
+              <label for="ed-src-url">Enlace de la fuente <small>(opcional)</small></label>
+              <input id="ed-src-url" type="text" inputmode="url" maxlength="400" placeholder="https://" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="ed-src-text">Texto de la fuente <small>(opcional)</small></label>
+              <input id="ed-src-text" maxlength="240" placeholder="Fuente: nota de prensa publicada por ENATREL.">
             </div>
           </div>
 
@@ -320,8 +348,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="assets/cms/config.js?v=6"></script>
-<script src="assets/cms/cms.js?v=8"></script>
-<script src="assets/cms/admin.js?v=4"></script>
+<script src="assets/cms/config.js?v=7"></script>
+<script src="assets/cms/cms.js?v=9"></script>
+<script src="assets/cms/official.js?v=9"></script>
+<script src="assets/cms/admin.js?v=5"></script>
 </body>
 </html>

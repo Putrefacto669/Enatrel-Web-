@@ -131,6 +131,10 @@
     renderList();
   }));
 
+  const publicURL = p => p.slug
+    ? `noticia.html?${p.kind === "project" ? "proyecto" : "nota"}=${encodeURIComponent(p.slug)}`
+    : `noticia.html?id=${encodeURIComponent(p.id)}`;
+
   async function renderList() {
     const all = (await CMS.allPosts()).sort((a, b) => (b.updated || 0) - (a.updated || 0));
     $("[data-n='all']").textContent = all.length;
@@ -142,6 +146,7 @@
       && (!q || (p.title || "").toLocaleLowerCase("es").includes(q) || (p.tags || []).some(t => t.toLocaleLowerCase("es").includes(q))));
 
     $("#list-empty").hidden = all.length > 0;
+    updateImport(all);
     $(".list-tools").hidden = all.length === 0;
     const ul = $("#plist");
     if (all.length && !rows.length) { ul.innerHTML = `<li class="plist__none">Sin resultados para este filtro.</li>`; return; }
@@ -151,14 +156,14 @@
         <a class="prow__thumb" href="#/editar/${encodeURIComponent(p.id)}" tabindex="-1" aria-hidden="true">${p.cover ? `<img data-cover="${esc(p.cover)}" alt="">` : `<svg class="ico"><use href="#a-news"/></svg>`}</a>
         <div class="prow__body">
           <p class="prow__meta">
-            ${statusPill(p.status)}
+            ${statusPill(p.status)}${p.kind === "project" ? `<span class="pill pill--proj">Ficha de proyecto</span>` : ""}
             <span>${esc(p.category || "")}</span><span>${CMS.fmtDate(p.date)}</span>
           </p>
           <h2 class="prow__title"><a href="#/editar/${encodeURIComponent(p.id)}">${esc(p.title || "Sin título")}</a></h2>
           ${(p.tags || []).length ? `<p class="prow__tags">${p.tags.map(t => `#${esc(t)}`).join(" ")}</p>` : ""}
         </div>
         <div class="prow__actions">
-          ${p.status === "published" ? `<a class="icon-btn" href="noticia.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener" aria-label="Ver en el portal: ${esc(p.title)}" title="Ver en el portal"><svg class="ico"><use href="#a-eye"/></svg></a>` : ""}
+          ${p.status === "published" ? `<a class="icon-btn" href="${publicURL(p)}" target="_blank" rel="noopener" aria-label="Ver en el portal: ${esc(p.title)}" title="Ver en el portal"><svg class="ico"><use href="#a-eye"/></svg></a>` : ""}
           <a class="icon-btn" href="#/editar/${encodeURIComponent(p.id)}" aria-label="Editar: ${esc(p.title)}" title="Editar"><svg class="ico"><use href="#a-edit"/></svg></a>
           <button type="button" class="icon-btn icon-btn--danger" data-del="${esc(p.id)}" ${!isAdmin() && p.status === "published" ? "hidden" : ""} aria-label="Eliminar: ${esc(p.title)}" title="Eliminar"><svg class="ico"><use href="#a-trash"/></svg></button>
         </div>
@@ -175,6 +180,61 @@
       catch (err) { toast("No se pudo eliminar: " + err.message, 4500); }
       renderList();
     }
+  });
+
+  /* ---------- Importar contenido inicial (notas oficiales y fichas) ---------- */
+  const seed = () => [...(window.ENATREL_OFFICIAL || []), ...(window.ENATREL_PROJECTS || [])];
+  function updateImport(all) {
+    const have = new Set(all.map(p => p.slug).filter(Boolean));
+    const missing = seed().filter(n => !have.has(n.slug));
+    const btn = $("#import-btn");
+    btn.hidden = !isAdmin() || !missing.length;
+    btn.dataset.n = missing.length;
+    btn.lastChild.textContent = `Importar contenido inicial (${missing.length})`;
+  }
+  $("#import-btn").addEventListener("click", async () => {
+    const all = await CMS.allPosts();
+    const have = new Set(all.map(p => p.slug).filter(Boolean));
+    const missing = seed().filter(n => !have.has(n.slug));
+    if (!missing.length) return;
+    const ok = await confirmDialog({
+      title: "Importar contenido inicial",
+      text: `Se agregarán ${missing.length} entradas publicadas (notas oficiales y fichas de proyecto) con sus fotos. Después podrá editarlas como cualquier otra noticia.`,
+      ok: "Importar"
+    });
+    if (!ok) return;
+    const btn = $("#import-btn"), note = $("#import-note");
+    btn.disabled = true;
+    note.hidden = false;
+    let done = 0;
+    const errors = [];
+    const paint = t => { note.innerHTML = `<span>${esc(t)}</span><progress max="${missing.length}" value="${done}"></progress>`; };
+    for (const n of missing) {
+      paint(`Importando ${done + 1} de ${missing.length}: ${n.title}`);
+      try {
+        let cover = null;
+        if (n.coverURL) {
+          const res = await fetch(n.coverURL);
+          if (!res.ok) throw new Error("no se encontró la foto " + n.coverURL);
+          const blob = await res.blob();
+          const file = new File([blob], n.coverURL.split("/").pop(), { type: blob.type || "image/jpeg" });
+          cover = (await CMS.addImage(file)).id;
+        }
+        await CMS.savePost({
+          id: CMS.uid(), slug: n.slug, kind: n.kind || "news",
+          title: n.title, summary: n.summary || "", body: n.body || "",
+          category: n.category || CMS.CATEGORIES[0], cover, coverAlt: n.coverAlt || "",
+          tags: n.tags || [], status: "published", date: n.date || CMS.todayISO(),
+          sourceURL: n.sourceURL || "", sourceText: n.sourceText || "",
+          created: Date.now(), updated: Date.now(), author: me ? me.name : ""
+        });
+        done++;
+      } catch (err) { errors.push(`${n.title}: ${err.message}`); }
+    }
+    paint(errors.length ? `Importadas ${done} de ${missing.length}. Errores: ${errors.join(" · ")}` : `Listo: ${done} entradas importadas. Ya puede editarlas.`);
+    btn.disabled = false;
+    if (!errors.length) setTimeout(() => { note.hidden = true; }, 6000);
+    renderList(); updateStorage();
   });
 
   /* ---------- Biblioteca de medios ---------- */
@@ -238,6 +298,11 @@
     const dateIn = $("#ed-date");
     const catIn = $("#ed-cat");
     const altIn = $("#ed-cover-alt");
+    const kindIn = $("#ed-kind");
+    const slugIn = $("#ed-slug");
+    const srcUrlIn = $("#ed-src-url");
+    const srcTextIn = $("#ed-src-text");
+    const extraFields = [kindIn, slugIn, srcUrlIn, srcTextIn];
     let post = null;
     let persisted = false;  // ya existe en la base
     let dirty = false;
@@ -252,6 +317,7 @@
     const blank = () => ({
       id: CMS.uid(), title: "", summary: "", body: "", category: CMS.CATEGORIES[0],
       cover: null, coverAlt: "", tags: [], status: "draft", date: CMS.todayISO(),
+      kind: "news", slug: "", sourceURL: "", sourceText: "",
       created: Date.now(), updated: Date.now(), author: me ? me.name : ""
     });
 
@@ -263,12 +329,16 @@
         if (!p) { toast("La noticia no existe"); location.hash = "#/noticias"; return; }
         post = p; persisted = true;
       } else { post = blank(); persisted = false; }
-      [title, summary, dateIn, catIn, altIn, tagIn].forEach(el => { el.disabled = false; });
+      [title, summary, dateIn, catIn, altIn, tagIn, ...extraFields].forEach(el => { el.disabled = false; });
       body.contentEditable = "true"; $("#toolbar").hidden = false;
       title.value = post.title; summary.value = post.summary || "";
       dateIn.value = post.date || CMS.todayISO();
       catIn.value = post.category || CMS.CATEGORIES[0];
       altIn.value = post.coverAlt || "";
+      kindIn.value = post.kind === "project" ? "project" : "news";
+      slugIn.value = post.slug || "";
+      srcUrlIn.value = post.sourceURL || "";
+      srcTextIn.value = post.sourceText || "";
       body.innerHTML = CMS.sanitize(post.body);
       await CMS.hydrate(body, "editor");
       ensureWritable();
@@ -288,6 +358,10 @@
       post.date = dateIn.value || CMS.todayISO();
       post.category = catIn.value;
       post.coverAlt = altIn.value.trim();
+      post.kind = kindIn.value === "project" ? "project" : "news";
+      post.slug = CMS.slugify(slugIn.value) || post.slug || "";
+      post.sourceURL = srcUrlIn.value.trim();
+      post.sourceText = srcTextIn.value.trim();
       post.body = CMS.sanitize(body.innerHTML).replace(/(<p><br><\/p>\s*)+$/, "");
       return post;
     }
@@ -325,8 +399,15 @@
     async function flush() { if (dirty) await save(); }
     window.addEventListener("beforeunload", e => { if (dirty) { save(); e.preventDefault(); e.returnValue = ""; } });
 
-    [title, summary, altIn].forEach(el => el.addEventListener("input", () => { if (el.tagName === "TEXTAREA") autoGrow(el); changed(); }));
-    [dateIn, catIn].forEach(el => el.addEventListener("change", changed));
+    [title, summary, altIn, srcTextIn].forEach(el => el.addEventListener("input", () => { if (el.tagName === "TEXTAREA") autoGrow(el); changed(); }));
+    [dateIn, catIn, kindIn].forEach(el => el.addEventListener("change", changed));
+    // Dirección corta y fuente: se validan al salir del campo
+    slugIn.addEventListener("change", () => { slugIn.value = CMS.slugify(slugIn.value); changed(); });
+    srcUrlIn.addEventListener("change", () => {
+      const v = srcUrlIn.value.trim();
+      if (v && !/^https?:\/\//i.test(v)) srcUrlIn.value = "https://" + v.replace(/^\/+/, "");
+      changed();
+    });
     title.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); summary.focus(); } });
     summary.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); body.focus(); } });
     function autoGrow(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }
@@ -351,7 +432,7 @@
         pub.textContent = st === "review" ? "Guardar cambios" : "Enviar a revisión";
         back.hidden = st !== "review";
         back.textContent = "Volver a borrador";
-        [title, summary, body, dateIn, catIn, altIn, tagIn].forEach(el => {
+        [title, summary, body, dateIn, catIn, altIn, tagIn, ...extraFields].forEach(el => {
           if (el.isContentEditable || el === body) body.contentEditable = String(!locked); else el.disabled = locked;
         });
         $("#toolbar").hidden = locked;
@@ -363,6 +444,9 @@
       collect();
       const problems = [];
       if (post.title.length < 8) problems.push("un título de al menos 8 caracteres");
+      if (!post.slug) { post.slug = CMS.slugify(post.title); slugIn.value = post.slug; }
+      if (post.slug && post.slug.length < 3) problems.push("una dirección corta de al menos 3 caracteres");
+      if (post.sourceURL && !/^https?:\/\/[^\s]+$/i.test(post.sourceURL)) problems.push("un enlace de fuente válido");
       if (!CMS.textOf(post.body) && !body.querySelector("figure")) problems.push("contenido");
       if (problems.length) {
         toast("Para publicar falta: " + problems.join(" y ") + ".", 4200);

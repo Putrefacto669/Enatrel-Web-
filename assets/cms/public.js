@@ -44,14 +44,19 @@
     let active = new URLSearchParams(location.search).get("tag") || "all";
 
     async function render() {
-      const local = (await CMS.publishedPosts()).map(p => ({
-        source: "local", id: p.id,
-        href: "noticia.html?id=" + encodeURIComponent(p.id),
+      let published = [];
+      try { published = await CMS.publishedPosts(); } catch (err) { console.warn(err); }
+      const local = published.filter(p => p.kind !== "project").map(p => ({
+        source: "local", id: p.id, slug: p.slug,
+        href: p.slug ? "noticia.html?nota=" + encodeURIComponent(p.slug) : "noticia.html?id=" + encodeURIComponent(p.id),
         cover: p.cover, alt: p.coverAlt || "",
         category: p.category, date: p.date, title: p.title,
         excerpt: CMS.excerpt(p, 180), tags: p.tags || []
       }));
-      const all = [...local, ...official].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      // Las notas importadas al panel reemplazan a su copia estática
+      const imported = new Set(published.map(p => p.slug).filter(Boolean));
+      const all = [...local, ...official.filter(o => !imported.has(o.id))]
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
       // Hashtags disponibles (por frecuencia)
       const freq = new Map();
@@ -124,8 +129,19 @@
     const nota = params.get("nota");
     const proyecto = params.get("proyecto");
     if (nota || proyecto) {
-      const list = nota ? (window.ENATREL_OFFICIAL || []) : (window.ENATREL_PROJECTS || []);
-      const n = list.find(x => x.id === (nota || proyecto));
+      const slug = nota || proyecto;
+      // 1) Versión editable del panel  2) copia estática de respaldo
+      let n = null;
+      try {
+        if (await CMS.available()) {
+          const p = await CMS.getBySlug(slug);
+          if (p && p.status === "published") n = p;
+        }
+      } catch (err) { console.warn(err); }
+      if (!n) {
+        const list = nota ? (window.ENATREL_OFFICIAL || []) : (window.ENATREL_PROJECTS || []);
+        n = list.find(x => x.id === slug) || null;
+      }
       if (!n) { host.innerHTML = `<div class="npage__state"><h1 class="h3">Noticia no encontrada</h1><a class="btn btn--primary" href="index.html#noticias">Ir a noticias</a></div>`; return; }
       document.title = `${n.title} — ENATREL`;
       const md = $('meta[name="description"]');
