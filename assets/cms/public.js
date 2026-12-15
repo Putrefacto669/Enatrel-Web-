@@ -20,17 +20,13 @@
     if (!grid) return;
     if (!(await CMS.available())) return;
 
-    // Notas oficiales: se leen del HTML existente (fuente: enatrel.gob.ni)
-    const official = $$(".story", grid).map(st => ({
-      source: "official",
-      href: $(".story__link", st).getAttribute("href"),
-      img: $("img", st).getAttribute("src"),
-      alt: $("img", st).getAttribute("alt") || "",
-      category: $(".story__cat", st).textContent.trim(),
-      date: $("time", st).getAttribute("datetime"),
-      title: $(".story__title", st).textContent.trim(),
-      excerpt: ($(".story__excerpt", st) || { textContent: "" }).textContent.trim(),
-      tags: ["Electrificación"]
+    // Notas oficiales (assets/cms/official.js): se leen dentro del portal
+    const official = (window.ENATREL_OFFICIAL || []).map(n => ({
+      source: "official", id: n.id,
+      href: "noticia.html?nota=" + encodeURIComponent(n.id),
+      img: n.coverURL, alt: n.coverAlt || "",
+      category: n.category, date: n.date, title: n.title,
+      excerpt: CMS.excerpt(n, 180), tags: n.tags || []
     }));
 
     // Barra de hashtags
@@ -83,13 +79,13 @@
     }
 
     function storyHTML(it, lead) {
-      const ext = it.source === "official" ? ' target="_blank" rel="noopener"' : "";
+      const ext = "";
       let media;
       if (it.source === "official") media = `<img loading="lazy" src="${esc(it.img)}" alt="${esc(it.alt)}" width="768" height="512">`;
       else if (it.cover) media = `<img loading="lazy" data-cover="${esc(it.cover)}" alt="${esc(it.alt)}">`;
       else media = "";
       const mediaCls = media ? "story__media" : "story__media story__media--empty";
-      const tags = it.source === "local" && it.tags.length
+      const tags = it.tags.length
         ? `<p class="story__tags">${it.tags.slice(0, 3).map(t => `#${esc(t)}`).join(" ")}</p>` : "";
       return `
         <article class="story${lead ? " story--lead" : ""}">
@@ -124,7 +120,18 @@
   async function initArticle() {
     const host = $("#article");
     if (!host) return;
-    const id = new URLSearchParams(location.search).get("id");
+    const params = new URLSearchParams(location.search);
+    const nota = params.get("nota");
+    if (nota) {
+      const n = (window.ENATREL_OFFICIAL || []).find(x => x.id === nota);
+      if (!n) { host.innerHTML = `<div class="npage__state"><h1 class="h3">Noticia no encontrada</h1><a class="btn btn--primary" href="index.html#noticias">Ir a noticias</a></div>`; return; }
+      document.title = `${n.title} — ENATREL`;
+      const md = $('meta[name="description"]');
+      if (md) md.setAttribute("content", CMS.excerpt(n, 160));
+      await CMS.renderArticle(n, host);
+      return;
+    }
+    const id = params.get("id");
     const fail = (t, p) => {
       host.innerHTML = `<div class="npage__state"><h1 class="h3">${t}</h1><p class="muted">${p}</p><a class="btn btn--primary" href="index.html#noticias">Ir a noticias</a></div>`;
       document.title = t + " — ENATREL";

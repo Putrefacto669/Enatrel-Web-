@@ -19,14 +19,14 @@ window.ENATREL_DATA = {
       name: "Subestación Aeropuerto", place: "Managua",
       coords: [12.141, -86.168], kpi: "30/40 MVA",
       desc: "En servicio desde el 28 de noviembre de 2023. Se interconecta con las subestaciones Tipitapa y Oriental.",
-      url: "https://www.enatrel.gob.ni/entra-en-servicio-subestacion-aeropuerto/"
+      url: "noticia.html?nota=subestacion-aeropuerto"
     },
     {
       id: "se-matiguas", type: "transmision",
       name: "Reactor 10 MVAR — SE Matiguás", place: "Matiguás, Matagalpa",
       coords: [12.837, -85.462], kpi: "10 MVAR",
       desc: "Reactor instalado para estabilizar la tensión en la línea que interconecta Mulukukú, Siuna, Rosita y Bilwi.",
-      url: "https://www.enatrel.gob.ni/enatrel-garantiza-transporte-de-la-energia-en-el-caribe-norte/"
+      url: "noticia.html?nota=reactor-matiguas"
     },
     {
       id: "se-rosita", type: "transmision",
@@ -44,14 +44,14 @@ window.ENATREL_DATA = {
     },
 
     // --- Electrificación (notas de prensa, diciembre 2026) --------------
-    { id: "e-pochotillo", type: "electrificacion", name: "Comunidad Pochotillo", place: "San Francisco Libre, Managua", coords: [12.506, -86.300], kpi: "30 viviendas", desc: "169 habitantes · 1.46 km de red · PNESER.", url: "https://www.enatrel.gob.ni/familias-de-san-francisco-libre-atendidas-con-proyecto-de-electrificacion/" },
-    { id: "e-josefa", type: "electrificacion", name: "Colonia Josefa Laínez", place: "Villa El Carmen, Managua", coords: [11.980, -86.507], kpi: "57 viviendas", desc: "320 habitantes · 0.68 km de red · PSSEN.", url: "https://www.enatrel.gob.ni/colonia-josefa-lainez-en-villa-el-carmen-con-energia-electrica-de-calidad/" },
-    { id: "e-jocote", type: "electrificacion", name: "Comunidad El Jocote", place: "Teustepe, Boaco", coords: [12.420, -85.797], kpi: "51 viviendas", desc: "306 habitantes · 3.05 km de red · Fondos del Tesoro.", url: "https://www.enatrel.gob.ni/comunidad-el-jocote-en-teustepe-boaco-con-energia-electrica-de-calidad/" },
-    { id: "e-tierras", type: "electrificacion", name: "Comunidad Tierras de Sandino", place: "Tola, Rivas", coords: [11.439, -85.939], kpi: "165 viviendas", desc: "927 habitantes · 10.85 km de red · Fondos del Tesoro.", url: "https://www.enatrel.gob.ni/comunidad-tierras-de-sandino-en-tola-rivas-con-energia-electrica-de-calidad/" },
+    { id: "e-pochotillo", type: "electrificacion", name: "Comunidad Pochotillo", place: "San Francisco Libre, Managua", coords: [12.506, -86.300], kpi: "30 viviendas", desc: "169 habitantes · 1.46 km de red · PNESER.", url: "noticia.html?nota=pochotillo-san-francisco-libre" },
+    { id: "e-josefa", type: "electrificacion", name: "Colonia Josefa Laínez", place: "Villa El Carmen, Managua", coords: [11.980, -86.507], kpi: "57 viviendas", desc: "320 habitantes · 0.68 km de red · PSSEN.", url: "noticia.html?nota=josefa-lainez-villa-el-carmen" },
+    { id: "e-jocote", type: "electrificacion", name: "Comunidad El Jocote", place: "Teustepe, Boaco", coords: [12.420, -85.797], kpi: "51 viviendas", desc: "306 habitantes · 3.05 km de red · Fondos del Tesoro.", url: "noticia.html?nota=el-jocote-teustepe" },
+    { id: "e-tierras", type: "electrificacion", name: "Comunidad Tierras de Sandino", place: "Tola, Rivas", coords: [11.439, -85.939], kpi: "165 viviendas", desc: "927 habitantes · 10.85 km de red · Fondos del Tesoro.", url: "noticia.html?nota=tierras-de-sandino-tola" },
     { id: "e-silva", type: "electrificacion", name: "Barrio Jesús Silva Colage", place: "Mateare, Managua", coords: [12.237, -86.430], kpi: "176 viviendas", desc: "989 habitantes · 1.84 km de red · PSSEN.", url: "https://www.enatrel.gob.ni/barrio-jesus-silva-colage-en-mateare-con-energia-electrica-de-calidad/" },
     { id: "e-zacaton", type: "electrificacion", name: "Zacatón – Sector El Tamarindo", place: "Cinco Pinos, Chinandega", coords: [13.229, -86.869], kpi: "35 viviendas", desc: "184 habitantes · 1.04 km de red · PNESER.", url: "https://www.enatrel.gob.ni/comunidad-zacaton-sector-el-tamarindo-en-cinco-pinos-con-energia-electrica-de-calidad/" },
-    { id: "e-tomvalle", type: "electrificacion", name: "Comunidad Tom Valle", place: "El Viejo, Chinandega", coords: [12.663, -87.166], kpi: "110 viviendas", desc: "579 habitantes · 7.86 km de red · PNESER.", url: "https://www.enatrel.gob.ni/comunidad-tom-valle-en-el-viejo-chinandega-con-energia-electrica-de-calidad/" },
-    { id: "e-brumas", type: "electrificacion", name: "Comunidad Las Brumas", place: "El Tuma – La Dalia, Matagalpa", coords: [13.136, -85.739], kpi: "51 viviendas", desc: "268 habitantes · 4.16 km de red · Fondos del Tesoro.", url: "https://www.enatrel.gob.ni/comunidad-las-brumas-en-el-tuma-la-daliacon-energia-electrica-de-calidad-2/" },
+    { id: "e-tomvalle", type: "electrificacion", name: "Comunidad Tom Valle", place: "El Viejo, Chinandega", coords: [12.663, -87.166], kpi: "110 viviendas", desc: "579 habitantes · 7.86 km de red · PNESER.", url: "noticia.html?nota=tom-valle-el-viejo" },
+    { id: "e-brumas", type: "electrificacion", name: "Comunidad Las Brumas", place: "El Tuma – La Dalia, Matagalpa", coords: [13.136, -85.739], kpi: "51 viviendas", desc: "268 habitantes · 4.16 km de red · Fondos del Tesoro.", url: "noticia.html?nota=las-brumas-el-tuma-la-dalia" },
     { id: "e-rodeo", type: "electrificacion", name: "El Rodeo – Sector El Carao", place: "Pueblo Nuevo, Estelí", coords: [13.381, -86.481], kpi: "16 viviendas", desc: "96 habitantes · 0.63 km de red · Fondos del Tesoro.", url: "https://www.enatrel.gob.ni/comunidadel-rodeo-sector-el-caraoen-pueblo-nuevo-esteliatendida-con-proyecto-de-electrificacion/" },
     { id: "e-rioarriba", type: "electrificacion", name: "Comunidad Río Arriba", place: "Palacagüina, Madriz", coords: [13.456, -86.406], kpi: "21 viviendas", desc: "126 habitantes · 0.51 km de red · Fondos del Tesoro.", url: "https://www.enatrel.gob.ni/palacaguina-celebra-electrificacion-de-comunidad-rio-arriba-5-2/" },
 

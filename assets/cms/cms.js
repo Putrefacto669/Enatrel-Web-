@@ -311,7 +311,7 @@
 
   /* ---------- Artículo completo (noticia.html y vista previa) ---------- */
   async function renderArticle(post, el, opts = {}) {
-    const coverURL = await mediaURL(post.cover);
+    const coverURL = post.coverURL || await mediaURL(post.cover);
     const tags = (post.tags || []).map(t => `<li><a href="index.html?tag=${encodeURIComponent(t)}#noticias">#${escapeHTML(t)}</a></li>`).join("");
     const shareURL = opts.shareURL || location.href;
     const st = encodeURIComponent(post.title || "");
@@ -330,6 +330,7 @@
         ${coverURL ? `<figure class="art__cover"><img src="${coverURL}" alt="${escapeHTML(post.coverAlt || "")}"></figure>` : ""}
         <div class="art__body">${sanitize(post.body)}</div>
         <footer class="art__foot">
+          ${post.sourceURL ? `<p class="art__source">Fuente: nota de prensa publicada por ENATREL. <a href="${escapeHTML(post.sourceURL)}" target="_blank" rel="noopener">Ver la nota original ↗</a></p>` : ""}
           ${tags ? `<ul class="art__tags" aria-label="Hashtags">${tags}</ul>` : ""}
           <div class="art__share" aria-label="Compartir">
             <span>Compartir</span>
