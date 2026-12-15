@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de noticias — ENATREL · Demo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A1F44">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="assets/cms/article.css?v=2">
+  <link rel="stylesheet" href="assets/cms/admin.css?v=4">
+</head>
+<body class="adm">
+
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="a-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Zm13 4h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="a-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="a-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 10.5 5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="a-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="a-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="a-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-bold" viewBox="0 0 24 24"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7V5Zm0 7h7a3.5 3.5 0 0 1 0 7H7v-7Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="a-italic" viewBox="0 0 24 24"><path d="M10 5h8M6 19h8M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="a-underline" viewBox="0 0 24 24"><path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="a-ul" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.4" fill="currentColor"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="a-ol" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 13.5a1.5 1.5 0 1 1 2.6 1L3.5 17.5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-quote" viewBox="0 0 24 24"><path d="M5 17c0-4 1.5-7 5-9M14 17c0-4 1.5-7 5-9M5 17h4v-4H5M14 17h4v-4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="a-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="10" r="1.1" fill="currentColor"/><circle cx="15" cy="10" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="a-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H9a5 5 0 0 0 0 10h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-clear" viewBox="0 0 24 24"><path d="M6 5h11M11.5 5 8 19M5 19h6M15 14l5 5M20 14l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="a-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="a-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ================= LOGIN ================= -->
+<div class="login" id="view-login" hidden>
+  <div class="login__card">
+    <img class="login__logo" src="assets/img/logo-enatrel.png" alt="ENATREL" width="200" height="72">
+    <h1 class="login__title">Panel de noticias</h1>
+    <p class="login__sub">Acceso para administradores del portal.</p>
+    <form id="login-form" class="login__form" novalidate>
+      <div class="field">
+        <label for="l-user">Usuario</label>
+        <input id="l-user" name="user" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="l-pass">Contraseña</label>
+        <input id="l-pass" name="pass" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="login__err" id="login-err" role="alert"></p>
+      <button class="btn btn--primary btn--block" type="submit">Entrar</button>
+    </form>
+    <div class="login__demo">
+      <span class="badge badge--ph">Demo</span>
+      <p>Credenciales de prueba: <b>admin</b> / <b>enatrel2026</b>. El acceso es simulado y el contenido se guarda solo en este navegador.</p>
+    </div>
+    <a class="link-arrow" href="index.html"><svg class="ico"><use href="#a-back"/></svg>Volver al portal</a>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <a class="side__brand" href="#/noticias" aria-label="Panel de noticias — inicio">
+      <img src="assets/img/logo-enatrel.png" alt="ENATREL" width="200" height="72">
+      <span>Panel</span>
+    </a>
+    <nav class="side__nav" aria-label="Panel">
+      <a href="#/noticias" data-nav="noticias"><svg class="ico"><use href="#a-news"/></svg>Noticias</a>
+      <a href="#/nueva" data-nav="nueva"><svg class="ico"><use href="#a-plus"/></svg>Nueva noticia</a>
+      <a href="#/medios" data-nav="medios"><svg class="ico"><use href="#a-image"/></svg>Biblioteca de medios</a>
+    </nav>
+    <div class="side__foot">
+      <a href="index.html#noticias" target="_blank" rel="noopener"><svg class="ico"><use href="#a-ext"/></svg>Ver portal</a>
+      <div class="side__storage" id="storage"></div>
+      <div class="side__user">
+        <span class="side__avatar" aria-hidden="true">A</span>
+        <span><b>Administrador</b><small>Sesión de demostración</small></span>
+        <button type="button" class="icon-btn" id="logout" aria-label="Cerrar sesión" title="Cerrar sesión"><svg class="ico"><use href="#a-out"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <!-- ---------- LISTADO ---------- -->
+    <section class="view" id="view-list" hidden aria-labelledby="list-title">
+      <header class="view__head">
+        <div>
+          <p class="eyebrow">Contenido</p>
+          <h1 id="list-title" class="view__title">Noticias</h1>
+        </div>
+        <a class="btn btn--primary" href="#/nueva"><svg class="ico"><use href="#a-plus"/></svg>Nueva noticia</a>
+      </header>
+      <div class="list-tools">
+        <label class="search"><span class="sr-only">Buscar noticias</span><input type="search" id="list-q" placeholder="Buscar por título o hashtag"></label>
+        <div class="seg" role="group" aria-label="Filtrar por estado">
+          <button type="button" class="seg__btn is-active" data-status="all" aria-pressed="true">Todas <span data-n="all"></span></button>
+          <button type="button" class="seg__btn" data-status="published" aria-pressed="false">Publicadas <span data-n="published"></span></button>
+          <button type="button" class="seg__btn" data-status="draft" aria-pressed="false">Borradores <span data-n="draft"></span></button>
+          <button type="button" class="seg__btn" data-status="review" aria-pressed="false">En revisión <span data-n="review"></span></button>
+        </div>
+      </div>
+      <ul class="plist" id="plist"></ul>
+      <div class="empty" id="list-empty" hidden>
+        <svg class="ico empty__ico"><use href="#a-news"/></svg>
+        <h2>Aún no hay noticias en el panel</h2>
+        <p>Las notas publicadas aquí aparecen en la sección Noticias del portal, junto a las notas oficiales existentes.</p>
+        <a class="btn btn--primary" href="#/nueva"><svg class="ico"><use href="#a-plus"/></svg>Escribir la primera noticia</a>
+      </div>
+    </section>
+
+    <!-- ---------- EDITOR ---------- -->
+    <section class="view view--editor" id="view-editor" hidden aria-label="Editor de noticia">
+      <header class="ed-bar">
+        <a class="icon-btn" href="#/noticias" aria-label="Volver al listado" title="Volver"><svg class="ico"><use href="#a-back"/></svg></a>
+        <span class="pill" id="ed-status">Borrador</span>
+        <span class="ed-bar__save" id="ed-saved" aria-live="polite"></span>
+        <div class="ed-bar__actions">
+          <button type="button" class="btn btn--outline btn--sm" id="ed-preview"><svg class="ico"><use href="#a-eye"/></svg><span>Vista previa</span></button>
+          <button type="button" class="btn btn--outline btn--sm" id="ed-unpublish" hidden>Pasar a borrador</button>
+          <button type="button" class="btn btn--accent btn--sm" id="ed-publish">Publicar</button>
+        </div>
+      </header>
+
+      <div class="ed">
+        <div class="ed__main">
+          <label class="sr-only" for="ed-title">Título</label>
+          <textarea id="ed-title" class="ed__title" rows="1" placeholder="Título de la noticia" maxlength="160"></textarea>
+          <label class="sr-only" for="ed-summary">Resumen</label>
+          <textarea id="ed-summary" class="ed__summary" rows="2" placeholder="Resumen breve (aparece en la portada y al compartir)" maxlength="280"></textarea>
+
+          <div class="tb" id="toolbar" role="toolbar" aria-label="Formato del texto" aria-controls="ed-body">
+            <div class="tb__group">
+              <button type="button" data-cmd="p" class="tb__txt" title="Párrafo">Texto</button>
+              <button type="button" data-cmd="h2" class="tb__txt" title="Encabezado grande (H2)">H2</button>
+              <button type="button" data-cmd="h3" class="tb__txt" title="Encabezado pequeño (H3)">H3</button>
+            </div>
+            <div class="tb__group">
+              <button type="button" data-cmd="bold" title="Negrita (Ctrl+B)" aria-label="Negrita"><svg class="ico"><use href="#a-bold"/></svg></button>
+              <button type="button" data-cmd="italic" title="Cursiva (Ctrl+I)" aria-label="Cursiva"><svg class="ico"><use href="#a-italic"/></svg></button>
+              <button type="button" data-cmd="underline" title="Subrayado (Ctrl+U)" aria-label="Subrayado"><svg class="ico"><use href="#a-underline"/></svg></button>
+              <button type="button" data-cmd="link" title="Enlace (Ctrl+K)" aria-label="Insertar enlace"><svg class="ico"><use href="#a-link"/></svg></button>
+            </div>
+            <div class="tb__group">
+              <button type="button" data-cmd="ul" title="Lista con viñetas" aria-label="Lista con viñetas"><svg class="ico"><use href="#a-ul"/></svg></button>
+              <button type="button" data-cmd="ol" title="Lista numerada" aria-label="Lista numerada"><svg class="ico"><use href="#a-ol"/></svg></button>
+              <button type="button" data-cmd="quote" title="Cita" aria-label="Cita"><svg class="ico"><use href="#a-quote"/></svg></button>
+            </div>
+            <div class="tb__group">
+              <button type="button" data-cmd="image" title="Insertar foto" aria-label="Insertar foto"><svg class="ico"><use href="#a-image"/></svg></button>
+              <button type="button" data-cmd="video" title="Insertar video" aria-label="Insertar video"><svg class="ico"><use href="#a-video"/></svg></button>
+              <button type="button" data-cmd="emoji" title="Emojis" aria-label="Insertar emoji" aria-expanded="false" aria-controls="emoji-pop"><svg class="ico"><use href="#a-smile"/></svg></button>
+            </div>
+            <div class="tb__group tb__group--end">
+              <button type="button" data-cmd="clear" title="Quitar formato" aria-label="Quitar formato"><svg class="ico"><use href="#a-clear"/></svg></button>
+              <button type="button" data-cmd="undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg class="ico"><use href="#a-undo"/></svg></button>
+              <button type="button" data-cmd="redo" title="Rehacer (Ctrl+Y)" aria-label="Rehacer"><svg class="ico"><use href="#a-redo"/></svg></button>
+            </div>
+            <div class="emoji-pop" id="emoji-pop" hidden role="dialog" aria-label="Emojis">
+              <div class="emoji-pop__tabs" role="tablist"></div>
+              <div class="emoji-pop__grid"></div>
+            </div>
+          </div>
+
+          <div id="ed-body" class="ed__body art__body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Contenido de la noticia" data-placeholder="Escriba aquí el contenido. Puede arrastrar fotos directamente."></div>
+          <button type="button" class="ed__more" id="ed-write-more">+ Seguir escribiendo al final</button>
+          <p class="ed__hint">Consejo: arrastre fotos al texto, pegue un enlace de YouTube con el botón de video y use H2/H3 para organizar la nota.</p>
+        </div>
+
+        <aside class="ed__side" aria-label="Ajustes de la noticia">
+          <div class="panel">
+            <h2 class="panel__title">Publicación</h2>
+            <div class="field">
+              <label for="ed-date">Fecha</label>
+              <input type="date" id="ed-date">
+            </div>
+            <div class="field">
+              <label for="ed-cat">Categoría</label>
+              <select id="ed-cat"></select>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel__title">Foto de portada</h2>
+            <div class="cover" id="cover">
+              <button type="button" class="cover__drop" id="cover-drop">
+                <svg class="ico"><use href="#a-upload"/></svg>
+                <span><b>Subir foto</b><small>Arrastre o haga clic · JPG, PNG, WebP</small></span>
+              </button>
+              <div class="cover__preview" id="cover-preview" hidden>
+                <img alt="">
+                <div class="cover__actions">
+                  <button type="button" class="btn btn--outline btn--sm" id="cover-change">Cambiar</button>
+                  <button type="button" class="btn btn--outline btn--sm" id="cover-remove">Quitar</button>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ed-cover-alt">Descripción de la foto <small>(accesibilidad)</small></label>
+              <input id="ed-cover-alt" maxlength="160" placeholder="Ej.: Cuadrilla instalando red en Tola, Rivas">
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel__title">Hashtags</h2>
+            <div class="tags" id="tags">
+              <ul class="tags__list" id="tags-list"></ul>
+              <label class="sr-only" for="tags-input">Agregar hashtag</label>
+              <input id="tags-input" class="tags__input" placeholder="#Agregar y presionar Enter" autocomplete="off" aria-describedby="tags-help" aria-autocomplete="list" aria-controls="tags-sug">
+            </div>
+            <ul class="tags__sug" id="tags-sug" role="listbox" aria-label="Sugerencias"></ul>
+            <p class="panel__help" id="tags-help">Máximo 8. Las palabras se unen: «energía limpia» → #EnergíaLimpia.</p>
+          </div>
+
+          <div class="panel panel--stats">
+            <dl>
+              <div><dt>Palabras</dt><dd id="st-words">0</dd></div>
+              <div><dt>Lectura</dt><dd id="st-read">1 min</dd></div>
+              <div><dt>Medios</dt><dd id="st-media">0</dd></div>
+            </dl>
+          </div>
+
+          <button type="button" class="btn-danger-link" id="ed-delete"><svg class="ico"><use href="#a-trash"/></svg>Eliminar noticia</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ---------- MEDIOS ---------- -->
+    <section class="view" id="view-media" hidden aria-labelledby="media-title">
+      <header class="view__head">
+        <div>
+          <p class="eyebrow">Archivos</p>
+          <h1 id="media-title" class="view__title">Biblioteca de medios</h1>
+        </div>
+        <button type="button" class="btn btn--primary" id="media-upload"><svg class="ico"><use href="#a-upload"/></svg>Subir archivos</button>
+      </header>
+      <p class="view__note">Las fotos se optimizan automáticamente (máx. 1800 px). Para videos largos use un enlace de YouTube o Vimeo.</p>
+      <ul class="mgrid" id="mgrid"></ul>
+      <div class="empty" id="media-empty" hidden>
+        <svg class="ico empty__ico"><use href="#a-image"/></svg>
+        <h2>La biblioteca está vacía</h2>
+        <p>Las fotos y videos que suba en las noticias aparecerán aquí.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= DIÁLOGOS ================= -->
+<dialog class="modal" id="dlg-link" aria-labelledby="dlg-link-t">
+  <form method="dialog" class="modal__form">
+    <div class="modal__head"><h2 id="dlg-link-t" class="h3">Insertar enlace</h2></div>
+    <div class="modal__body">
+      <div class="field"><label for="link-url">Dirección (URL)</label><input id="link-url" type="text" inputmode="url" placeholder="https://" autocomplete="off"></div>
+      <div class="field"><label for="link-text">Texto a mostrar <small>(opcional)</small></label><input id="link-text"></div>
+      <p class="field__err" id="link-err"></p>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--outline btn--sm" data-cancel>Cancelar</button>
+      <button class="btn btn--primary btn--sm" value="ok" id="link-ok">Insertar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="dlg-video" aria-labelledby="dlg-video-t">
+  <form method="dialog" class="modal__form">
+    <div class="modal__head"><h2 id="dlg-video-t" class="h3">Insertar video</h2></div>
+    <div class="modal__body">
+      <div class="field"><label for="video-url">Enlace de YouTube o Vimeo</label><input id="video-url" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></div>
+      <p class="field__err" id="video-err"></p>
+      <div class="modal__or"><span>o</span></div>
+      <button type="button" class="btn btn--outline btn--block" id="video-file-btn"><svg class="ico"><use href="#a-upload"/></svg>Subir archivo de video</button>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--outline btn--sm" data-cancel>Cancelar</button>
+      <button class="btn btn--primary btn--sm" value="ok" id="video-ok">Insertar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="dlg-confirm" aria-labelledby="dlg-confirm-t">
+  <form method="dialog" class="modal__form">
+    <div class="modal__head"><h2 id="dlg-confirm-t" class="h3">¿Confirmar?</h2></div>
+    <div class="modal__body"><p id="dlg-confirm-text"></p></div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--outline btn--sm" data-cancel>Cancelar</button>
+      <button class="btn btn--danger btn--sm" value="ok" id="dlg-confirm-ok">Eliminar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="preview" id="dlg-preview" aria-label="Vista previa de la noticia">
+  <div class="preview__bar">
+    <span class="pill pill--light">Vista previa</span>
+    <div class="preview__sizes" role="group" aria-label="Tamaño de vista previa">
+      <button type="button" class="is-active" data-w="100%" aria-pressed="true">Escritorio</button>
+      <button type="button" data-w="390px" aria-pressed="false">Móvil</button>
+    </div>
+    <button type="button" class="icon-btn icon-btn--light" data-close aria-label="Cerrar vista previa"><svg class="ico"><use href="#a-close"/></svg></button>
+  </div>
+  <div class="preview__frame"><div class="preview__page" id="preview-page"></div></div>
+</dialog>
+
+<input type="file" id="file-image" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+<input type="file" id="file-cover" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="file-video" accept="video/mp4,video/webm,video/quicktime" hidden>
+<input type="file" id="file-media" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple hidden>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="assets/cms/config.js?v=4"></script>
+<script src="assets/cms/cms.js?v=5"></script>
+<script src="assets/cms/admin.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ENATREL — Empresa Nacional de Transmisión Eléctrica · Propuesta conceptual</title>
+  <meta name="description" content="Propuesta conceptual de rediseño del portal de ENATREL: transmisión eléctrica, telecomunicaciones, proyectos, servicios y transparencia institucional.">
+  <meta name="theme-color" content="#0A1F44">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-tower" viewBox="0 0 24 24"><path d="M12 2 8 22M12 2l4 20M5 7h14M6.5 12h11M9.5 7l5 5M14.5 7l-5 5M9 12l6 10M15 12l-6 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fiber" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 12c4 0 4-6 9.6-6M7.2 12c4 0 4 6 9.6 6M7.2 12h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home-bolt" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m12.5 11-2.5 4h4l-2.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-transformer" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7V4M12 7V3M16 7V4M8 11h8M8 14h8M8 17h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-antenna" viewBox="0 0 24 24"><path d="M12 10v12M8 22l4-12 4 12M7.8 6.2a6 6 0 0 1 8.4 0M5 3.5a10 10 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 4 6 6M11.5 6.5l6 6M13 5l-5.5 5.5 6 6L19 11M10 13l-7 7M3 21h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6M20 16V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5Z M4 20a2 2 0 0 0 2 1h13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 7h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.2 3.2 0 0 1 0 6.2M18 14.3c1.8.8 3 2.7 3 4.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 14.5V18a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2.5M19 16v2.5M5 11h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8" cy="13.5" r="1" fill="currentColor"/><circle cx="16" cy="13.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15ZM5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.3-.8.5-.8Z" fill="currentColor"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4.5 9h3.3v11H4.5V9Zm1.7-5.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8ZM10 9h3.2v1.5c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.2V20h-3.3v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10V9Z" fill="currentColor"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 3h-3.3v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.2a6 6 0 1 0 5.2 6V9.1a7.6 7.6 0 0 0 4.4 1.4V7.2a4.4 4.4 0 0 1-4.4-4.2Z" fill="currentColor"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 18 8.5 6h1L14 18M5.6 14h6.8M15 18l3-7.5 3 7.5M15.8 16h4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+<!-- ============ PROPOSAL RIBBON (Kawoq, fuera de la interfaz institucional) ============ -->
+<aside class="proposal" id="proposal" aria-label="Aviso de propuesta conceptual">
+  <div class="container proposal__inner">
+    <p><span class="proposal__tag">Propuesta conceptual</span> Rediseño independiente — no es el sitio oficial de ENATREL. <span class="proposal__by">Presentado por <strong>kawoq</strong></span></p>
+    <button class="proposal__close" type="button" aria-label="Ocultar aviso de propuesta"><svg class="ico"><use href="#i-close"/></svg></button>
+  </div>
+</aside>
+
+<!-- ============ UTILITY BAR ============ -->
+<div class="utility" role="navigation" aria-label="Accesos institucionales">
+  <div class="container utility__inner">
+    <p class="utility__state">Empresa pública del Estado de Nicaragua · Rectoría del Ministerio de Energía y Minas</p>
+    <ul class="utility__links">
+      <li><a href="https://www.enatrel.gob.ni/oaip/" target="_blank" rel="noopener">Acceso a la información (OAIP)</a></li>
+      <li><a href="#rrhh">Recursos humanos</a></li>
+      <li><a href="https://email.enatrel.gob.ni:447/" target="_blank" rel="noopener">Web Mail</a></li>
+      <li><button type="button" class="utility__a11y" data-action="text-size" aria-pressed="false"><svg class="ico"><use href="#i-text"/></svg>Texto grande</button></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a class="brand" href="#inicio" aria-label="ENATREL — Inicio">
+      <img class="brand__logo" src="assets/img/logo-enatrel.png" alt="ENATREL — Empresa Nacional de Transmisión Eléctrica" width="200" height="72">
+      <span class="brand__fallback" aria-hidden="true"><b>ENATREL</b><small>Empresa Nacional de Transmisión Eléctrica</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#inicio" data-spy="inicio">Inicio</a></li>
+        <li class="nav__item">
+          <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="mm-inst" data-spy="institucion">Institución<svg class="ico"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="mm-inst">
+            <div class="mega__intro">
+              <p class="eyebrow">Institución</p>
+              <p>Empresa pública creada por la Ley N.º 583, responsable del Sistema Nacional de Transmisión.</p>
+              <a class="link-arrow" href="#institucion">Quiénes somos <svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="mega__links">
+              <li><a href="https://www.enatrel.gob.ni/mision-vision-y-valor/" target="_blank" rel="noopener">Misión, visión y valores</a></li>
+              <li><a href="https://www.enatrel.gob.ni/marco-juridico-2/" target="_blank" rel="noopener">Marco jurídico</a></li>
+              <li><a href="https://www.enatrel.gob.ni/leyes-reglamentos-y-normativas/" target="_blank" rel="noopener">Leyes, reglamentos y normativas</a></li>
+              <li><a href="https://www.enatrel.gob.ni/organizacion-institucional/" target="_blank" rel="noopener">Organización institucional</a></li>
+              <li><a href="https://www.enatrel.gob.ni/index.php/responsabilidad-ambiental/" target="_blank" rel="noopener">Responsabilidad ambiental</a></li>
+              <li><a href="#rrhh">Recursos humanos</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="mm-proy" data-spy="proyectos">Proyectos<svg class="ico"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="mm-proy">
+            <div class="mega__intro">
+              <p class="eyebrow">Proyectos</p>
+              <p>Obras de transmisión, subestaciones y electrificación en todo el territorio nacional.</p>
+              <a class="link-arrow" href="#mapa">Explorar el mapa <svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="mega__links">
+              <li><a href="#proyectos">Proyectos destacados</a></li>
+              <li><a href="#mapa">Mapa de infraestructura</a></li>
+              <li><a href="https://www.enatrel.gob.ni/inversiones-ejecutadas/" target="_blank" rel="noopener">Inversiones ejecutadas</a></li>
+              <li><a href="https://www.enatrel.gob.ni/index.php/cobertura-electrica/" target="_blank" rel="noopener">Cobertura eléctrica</a></li>
+              <li><a href="https://www.enatrel.gob.ni/index.php/matriz-energetica/" target="_blank" rel="noopener">Matriz energética</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="mm-serv" data-spy="servicios">Servicios<svg class="ico"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="mm-serv">
+            <div class="mega__intro">
+              <p class="eyebrow">Servicios</p>
+              <p>Transmisión, telecomunicaciones y servicios técnicos especializados para el sector.</p>
+              <a class="link-arrow" href="#servicios">Ver catálogo <svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="mega__links">
+              <li><a href="https://www.enatrel.gob.ni/index.php/transmision-electrica/" target="_blank" rel="noopener">Transmisión eléctrica</a></li>
+              <li><a href="https://www.enatrel.gob.ni/index.php/telecomunicaciones/" target="_blank" rel="noopener">Telecomunicaciones</a></li>
+              <li><a href="#servicios-tecnicos">Servicios técnicos</a></li>
+              <li><a href="https://www.enatrel.gob.ni/25689-2/" target="_blank" rel="noopener">Movilidad eléctrica</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item">
+          <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="mm-trans" data-spy="transparencia">Transparencia<svg class="ico"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="mm-trans">
+            <div class="mega__intro">
+              <p class="eyebrow">Transparencia</p>
+              <p>Procesos de contratación, documentos institucionales y acceso a la información pública.</p>
+              <a class="link-arrow" href="#transparencia">Ir a transparencia <svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="mega__links">
+              <li><a href="#licitaciones">Licitaciones 2026</a></li>
+              <li><a href="https://www.nicaraguacompra.gob.ni/" target="_blank" rel="noopener">Portal SISCAE</a></li>
+              <li><a href="#documentos">Documentos e informes</a></li>
+              <li><a href="https://www.enatrel.gob.ni/oaip/" target="_blank" rel="noopener">Oficina de Acceso a la Información</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a class="nav__link" href="#noticias" data-spy="noticias">Noticias</a></li>
+        <li><a class="nav__link" href="#contacto" data-spy="contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--accent header__cta" href="#licitaciones"><svg class="ico"><use href="#i-gavel"/></svg>Licitaciones</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menú principal">
+    <div class="drawer__head">
+      <span class="drawer__title">Menú</span>
+      <button class="drawer__close" type="button" aria-label="Cerrar menú"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <a class="btn btn--accent btn--block" href="#licitaciones" data-close><svg class="ico"><use href="#i-gavel"/></svg>Licitaciones vigentes</a>
+    <nav aria-label="Navegación móvil">
+      <ul class="dnav">
+        <li><a href="#inicio" data-close>Inicio</a></li>
+        <li>
+          <button type="button" class="dnav__toggle" aria-expanded="false">Institución<svg class="ico"><use href="#i-chev"/></svg></button>
+          <ul class="dnav__sub" hidden>
+            <li><a href="#institucion" data-close>Quiénes somos</a></li>
+            <li><a href="https://www.enatrel.gob.ni/mision-vision-y-valor/" target="_blank" rel="noopener">Misión, visión y valores</a></li>
+            <li><a href="https://www.enatrel.gob.ni/marco-juridico-2/" target="_blank" rel="noopener">Marco jurídico</a></li>
+            <li><a href="https://www.enatrel.gob.ni/leyes-reglamentos-y-normativas/" target="_blank" rel="noopener">Leyes y normativas</a></li>
+            <li><a href="https://www.enatrel.gob.ni/organizacion-institucional/" target="_blank" rel="noopener">Organización institucional</a></li>
+            <li><a href="https://www.enatrel.gob.ni/index.php/responsabilidad-ambiental/" target="_blank" rel="noopener">Responsabilidad ambiental</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="dnav__toggle" aria-expanded="false">Proyectos<svg class="ico"><use href="#i-chev"/></svg></button>
+          <ul class="dnav__sub" hidden>
+            <li><a href="#proyectos" data-close>Proyectos destacados</a></li>
+            <li><a href="#mapa" data-close>Mapa de infraestructura</a></li>
+            <li><a href="https://www.enatrel.gob.ni/inversiones-ejecutadas/" target="_blank" rel="noopener">Inversiones ejecutadas</a></li>
+            <li><a href="https://www.enatrel.gob.ni/index.php/cobertura-electrica/" target="_blank" rel="noopener">Cobertura eléctrica</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="dnav__toggle" aria-expanded="false">Servicios<svg class="ico"><use href="#i-chev"/></svg></button>
+          <ul class="dnav__sub" hidden>
+            <li><a href="#servicios" data-close>Áreas de servicio</a></li>
+            <li><a href="#servicios-tecnicos" data-close>Servicios técnicos</a></li>
+            <li><a href="https://www.enatrel.gob.ni/index.php/telecomunicaciones/" target="_blank" rel="noopener">Telecomunicaciones</a></li>
+            <li><a href="https://www.enatrel.gob.ni/25689-2/" target="_blank" rel="noopener">Movilidad eléctrica</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="dnav__toggle" aria-expanded="false">Transparencia<svg class="ico"><use href="#i-chev"/></svg></button>
+          <ul class="dnav__sub" hidden>
+            <li><a href="#licitaciones" data-close>Licitaciones 2026</a></li>
+            <li><a href="#documentos" data-close>Documentos e informes</a></li>
+            <li><a href="https://www.enatrel.gob.ni/oaip/" target="_blank" rel="noopener">OAIP</a></li>
+            <li><a href="https://www.nicaraguacompra.gob.ni/" target="_blank" rel="noopener">Portal SISCAE</a></li>
+          </ul>
+        </li>
+        <li><a href="#noticias" data-close>Noticias</a></li>
+        <li><a href="#contacto" data-close>Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="drawer__quick">
+      <a href="#rrhh" data-close><svg class="ico"><use href="#i-users"/></svg>Recursos humanos</a>
+      <a href="https://email.enatrel.gob.ni:447/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-mail"/></svg>Web Mail</a>
+      <a href="tel:+50522527400"><svg class="ico"><use href="#i-phone"/></svg>2252-7400</a>
+    </div>
+  </div>
+</div>
+
+<main id="contenido">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__grid-lines" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light"><span class="pulse-dot" aria-hidden="true"></span>Sistema Nacional de Transmisión</p>
+      <h1 id="hero-title" class="hero__title">Conectamos la energía que impulsa <span>Nicaragua.</span></h1>
+      <p class="hero__lead">Trabajamos por el desarrollo de la infraestructura eléctrica nacional mediante soluciones de transmisión, tecnología e ingeniería.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#proyectos">Conocer proyectos<svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost-light" href="#servicios">Ver servicios</a>
+      </div>
+      <ul class="hero__quick" aria-label="Accesos rápidos">
+        <li><a href="#licitaciones"><svg class="ico"><use href="#i-gavel"/></svg><span>Licitaciones</span></a></li>
+        <li><a href="#documentos"><svg class="ico"><use href="#i-doc"/></svg><span>Documentos</span></a></li>
+        <li><a href="#rrhh"><svg class="ico"><use href="#i-users"/></svg><span>Vacantes</span></a></li>
+        <li><a href="https://www.enatrel.gob.ni/oaip/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-eye"/></svg><span>OAIP</span></a></li>
+      </ul>
+    </div>
+
+    <figure class="hero__visual">
+      <img src="assets/img/hero-torre-1280.jpg"
+           srcset="assets/img/hero-torre-960.jpg 960w, assets/img/hero-torre-1280.jpg 1280w"
+           sizes="(min-width: 1024px) 46vw, 100vw"
+           alt="Torre de transmisión de 69 kV vista desde abajo contra el cielo, en la línea Granada–Managua–León."
+           width="1280" height="960" fetchpriority="high">
+      <!-- Energy Nexus: diagrama de niveles de tensión del SNT -->
+      <svg class="hero__nexus" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+        <path class="nx-line" d="M40 70 H160 L230 150 H360"/>
+        <path class="nx-line" d="M160 70 L160 230 H300"/>
+        <path class="nx-line nx-line--flow" d="M40 70 H160 L230 150 H360"/>
+        <path class="nx-line nx-line--flow nx-line--d2" d="M160 70 L160 230 H300"/>
+        <g class="nx-node"><circle cx="40" cy="70" r="5"/><text x="40" y="54">GEN</text></g>
+        <g class="nx-node nx-node--hub"><circle cx="160" cy="70" r="7"/><text x="160" y="52">230 kV</text></g>
+        <g class="nx-node"><circle cx="230" cy="150" r="5"/><text x="246" y="140">138 kV</text></g>
+        <g class="nx-node"><circle cx="360" cy="150" r="5"/><text x="360" y="134">69 kV</text></g>
+        <g class="nx-node"><circle cx="300" cy="230" r="5"/><text x="300" y="256">24.9 / 13.8 kV</text></g>
+      </svg>
+      <figcaption class="credit">Foto: HighVoltage 5576 · Wikimedia Commons · CC BY-SA 4.0</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ INDICADORES ============ -->
+<section class="section stats" id="indicadores" aria-labelledby="stats-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">La red en cifras</p>
+        <h2 id="stats-title" class="h2">Infraestructura que sostiene el sistema eléctrico nacional</h2>
+      </div>
+      <p class="section-head__note">Datos publicados por ENATREL en su portal oficial. Cada cifra enlaza a su fuente. <span class="muted">Consulta: diciembre 2026.</span></p>
+    </header>
+
+    <dl class="stats__grid">
+      <div class="stat stat--lead reveal">
+        <dt class="stat__label">Líneas de alta tensión</dt>
+        <dd class="stat__value"><span data-count="3790" data-format="int">3,790</span><small>km</small></dd>
+        <dd class="stat__src"><a href="https://www.enatrel.gob.ni/nosotros/" target="_blank" rel="noopener">Fuente: Nosotros<svg class="ico"><use href="#i-ext"/></svg></a></dd>
+      </div>
+      <div class="stat reveal">
+        <dt class="stat__label">Subestaciones eléctricas</dt>
+        <dd class="stat__value"><span data-count="114" data-format="int">114</span></dd>
+        <dd class="stat__desc">Privadas y estatales, integradas al Sistema Interconectado Nacional.</dd>
+        <dd class="stat__src"><a href="https://www.enatrel.gob.ni/nosotros/" target="_blank" rel="noopener">Fuente: Nosotros<svg class="ico"><use href="#i-ext"/></svg></a></dd>
+      </div>
+      <div class="stat reveal">
+        <dt class="stat__label">Cobertura eléctrica nacional</dt>
+        <dd class="stat__value"><small class="pre">&gt;</small><span data-count="99.7" data-format="dec1">99.7</span><small>%</small></dd>
+        <dd class="stat__desc">Alcanzada entre 2007 y febrero de 2026.</dd>
+        <dd class="stat__src"><a href="https://www.enatrel.gob.ni/index.php/cobertura-electrica/" target="_blank" rel="noopener">Fuente: Cobertura eléctrica<svg class="ico"><use href="#i-ext"/></svg></a></dd>
+      </div>
+      <div class="stat reveal">
+        <dt class="stat__label">Red de fibra óptica</dt>
+        <dd class="stat__value"><span data-count="5877.63" data-format="dec2">5,877.63</span><small>km</small></dd>
+        <dd class="stat__src"><a href="https://www.enatrel.gob.ni/nosotros/" target="_blank" rel="noopener">Fuente: Nosotros<svg class="ico"><use href="#i-ext"/></svg></a></dd>
+      </div>
+      <div class="stat reveal">
+        <dt class="stat__label">Municipios con Red Estatal de Fibra</dt>
+        <dd class="stat__value"><span data-count="136" data-format="int">136</span></dd>
+        <dd class="stat__src"><a href="https://www.enatrel.gob.ni/index.php/telecomunicaciones/" target="_blank" rel="noopener">Fuente: Telecomunicaciones<svg class="ico"><use href="#i-ext"/></svg></a></dd>
+      </div>
+      <div class="stat stat--placeholder reveal">
+        <dt class="stat__label">Demanda máxima del SIN</dt>
+        <dd class="stat__value"><span>— —</span><small>MW</small></dd>
+        <dd class="stat__desc"><span class="badge badge--ph">Placeholder</span> Dato pendiente de conexión con el CNDC. No publicado en el portal actual.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ INSTITUCIÓN ============ -->
+<section class="section inst" id="institucion" aria-labelledby="inst-title">
+  <div class="container inst__grid">
+    <div class="inst__copy">
+      <p class="eyebrow">Institución</p>
+      <h2 id="inst-title" class="h2">Transportamos la energía desde las plantas generadoras hasta las redes de distribución.</h2>
+      <p class="lead">ENATREL es una empresa pública descentralizada del Estado, creada por la Ley N.º 583, con autonomía técnica, administrativa y financiera. Opera el Sistema Nacional de Transmisión, administra el Centro Nacional de Despacho de Carga (CNDC) y gestiona la Red Estatal de Fibra Óptica.</p>
+      <ul class="inst__links">
+        <li><a href="https://www.enatrel.gob.ni/mision-vision-y-valor/" target="_blank" rel="noopener"><span>Misión, visión y valores</span><svg class="ico"><use href="#i-ext"/></svg></a></li>
+        <li><a href="https://www.enatrel.gob.ni/marco-juridico-2/" target="_blank" rel="noopener"><span>Marco jurídico · Ley N.º 583</span><svg class="ico"><use href="#i-ext"/></svg></a></li>
+        <li><a href="https://www.enatrel.gob.ni/organizacion-institucional/" target="_blank" rel="noopener"><span>Organización institucional</span><svg class="ico"><use href="#i-ext"/></svg></a></li>
+        <li><a href="https://www.enatrel.gob.ni/index.php/responsabilidad-ambiental/" target="_blank" rel="noopener"><span>Responsabilidad ambiental</span><svg class="ico"><use href="#i-ext"/></svg></a></li>
+      </ul>
+    </div>
+
+    <figure class="flow reveal" aria-labelledby="flow-cap">
+      <figcaption id="flow-cap" class="flow__cap"><span class="eyebrow">Cómo funciona el SNT</span>Niveles de tensión del Sistema Nacional de Transmisión</figcaption>
+      <ol class="flow__steps">
+        <li class="flow__step">
+          <span class="flow__kv">Generación</span>
+          <span class="flow__name">Plantas generadoras</span>
+          <span class="flow__desc">Privadas y estatales</span>
+        </li>
+        <li class="flow__step flow__step--core">
+          <span class="flow__kv">230 · 138 · 69 kV</span>
+          <span class="flow__name">Líneas de transmisión</span>
+          <span class="flow__desc">Operadas por ENATREL</span>
+        </li>
+        <li class="flow__step">
+          <span class="flow__kv">Transformación</span>
+          <span class="flow__name">Subestaciones</span>
+          <span class="flow__desc">Reducen la tensión para su entrega</span>
+        </li>
+        <li class="flow__step flow__step--split">
+          <div>
+            <span class="flow__kv">24.9 · 13.8 kV</span>
+            <span class="flow__name">Distribuidoras</span>
+          </div>
+          <div>
+            <span class="flow__kv">138 · 69 kV</span>
+            <span class="flow__name">Grandes consumidores</span>
+          </div>
+        </li>
+      </ol>
+      <p class="flow__src">Fuente: <a href="https://www.enatrel.gob.ni/index.php/transmision-electrica/" target="_blank" rel="noopener">Transmisión eléctrica — ENATREL</a></p>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PROYECTOS DESTACADOS ============ -->
+<section class="section projects" id="proyectos" aria-labelledby="proj-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">Proyectos destacados</p>
+        <h2 id="proj-title" class="h2">Obras que amplían y fortalecen la red</h2>
+      </div>
+      <a class="link-arrow" href="https://www.enatrel.gob.ni/inversiones-ejecutadas/" target="_blank" rel="noopener">Todas las inversiones ejecutadas <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </header>
+
+    <div class="projects__grid">
+      <article class="pcard pcard--feature reveal">
+        <div class="pcard__media">
+          <img loading="lazy" src="assets/img/proyecto-torres-liniero.jpg" alt="Torres de transmisión de celosía con un liniero trabajando en altura." width="800" height="594">
+          <span class="pcard__ref">Imagen referencial</span>
+        </div>
+        <div class="pcard__body">
+          <div class="pcard__meta"><span class="status status--done">Ejecutado</span><span class="pcard__type">Transmisión</span></div>
+          <h3 class="pcard__title">Línea de transmisión Costa Caribe Norte</h3>
+          <p class="pcard__loc"><svg class="ico"><use href="#i-pin"/></svg>Mulukukú · Siuna · Rosita · Bilwi — RACCN</p>
+          <p class="pcard__desc">Construcción de 208 km de línea de transmisión, las subestaciones Rosita y Bilwi y 150 km de red de distribución para interconectar Waspam.</p>
+          <dl class="pcard__facts">
+            <div><dt>Inversión</dt><dd>US$ 45.49 M</dd></div>
+            <div><dt>Línea</dt><dd>208 km</dd></div>
+            <div><dt>Financiamiento</dt><dd>Fondos propios</dd></div>
+          </dl>
+          <a class="link-arrow" href="https://www.enatrel.gob.ni/inversiones-ejecutadas/" target="_blank" rel="noopener">Ver ficha del proyecto <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <article class="pcard reveal">
+        <div class="pcard__media">
+          <img loading="lazy" src="assets/img/proyecto-subestacion-patio.jpg" alt="Técnicos de ENATREL trabajando en equipos de patio de una subestación." width="800" height="600">
+          <span class="pcard__ref">Imagen referencial</span>
+        </div>
+        <div class="pcard__body">
+          <div class="pcard__meta"><span class="status status--done">Ejecutado</span><span class="pcard__type">Subestación</span></div>
+          <h3 class="pcard__title">Subestación Carlos Fonseca 138 kV</h3>
+          <p class="pcard__loc"><svg class="ico"><use href="#i-pin"/></svg>El Crucero, Managua</p>
+          <p class="pcard__desc">Nueva subestación con ampliación de las subestaciones San Rafael del Sur, Villa El Carmen y Ticuantepe III, y sus líneas de interconexión.</p>
+          <dl class="pcard__facts">
+            <div><dt>Inversión</dt><dd>US$ 16.73 M</dd></div>
+            <div><dt>Tensión</dt><dd>138 kV</dd></div>
+          </dl>
+          <a class="link-arrow" href="https://www.enatrel.gob.ni/inversiones-ejecutadas/" target="_blank" rel="noopener">Ver ficha <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <article class="pcard reveal">
+        <div class="pcard__media">
+          <img loading="lazy" src="assets/img/subestacion-managua-sur.jpg" alt="Patio de una subestación eléctrica junto a la carretera a Masaya." width="960" height="688">
+          <span class="pcard__ref">Imagen referencial · Wikimedia CC BY-SA 4.0</span>
+        </div>
+        <div class="pcard__body">
+          <div class="pcard__meta"><span class="status status--live">En servicio</span><span class="pcard__type">Subestación</span></div>
+          <h3 class="pcard__title">Subestación Aeropuerto</h3>
+          <p class="pcard__loc"><svg class="ico"><use href="#i-pin"/></svg>Managua</p>
+          <p class="pcard__desc">Interconectada con las subestaciones Tipitapa y Oriental; tres bahías y transformador de 30/40 MVA. En servicio desde el 28 de noviembre de 2023.</p>
+          <dl class="pcard__facts">
+            <div><dt>Transformador</dt><dd>30/40 MVA</dd></div>
+            <div><dt>Bahías</dt><dd>3</dd></div>
+          </dl>
+          <a class="link-arrow" href="https://www.enatrel.gob.ni/entra-en-servicio-subestacion-aeropuerto/" target="_blank" rel="noopener">Ver nota oficial <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <article class="pcard pcard--wide reveal">
+        <div class="pcard__media">
+          <img loading="lazy" src="assets/img/proyecto-tierras-de-sandino.jpg" alt="Habitante de la comunidad Tierras de Sandino tras la llegada del servicio eléctrico." width="768" height="512">
+        </div>
+        <div class="pcard__body">
+          <div class="pcard__meta"><span class="status status--done">Ejecutado</span><span class="pcard__type">Electrificación</span></div>
+          <h3 class="pcard__title">Electrificación comunidad Tierras de Sandino</h3>
+          <p class="pcard__loc"><svg class="ico"><use href="#i-pin"/></svg>Tola, Rivas</p>
+          <p class="pcard__desc">Construcción de red de distribución que atiende a 927 habitantes de 165 viviendas, con fondos del Tesoro de la República.</p>
+          <dl class="pcard__facts">
+            <div><dt>Red</dt><dd>10.85 km</dd></div>
+            <div><dt>Viviendas</dt><dd>165</dd></div>
+            <div><dt>Inversión</dt><dd>C$ 12.44 M</dd></div>
+          </dl>
+          <a class="link-arrow" href="https://www.enatrel.gob.ni/comunidad-tierras-de-sandino-en-tola-rivas-con-energia-electrica-de-calidad/" target="_blank" rel="noopener">Ver nota oficial <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAPA ============ -->
+<section class="section map-sec" id="mapa" aria-labelledby="map-title">
+  <div class="container">
+    <header class="section-head section-head--split section-head--dark">
+      <div>
+        <p class="eyebrow eyebrow--light">Infraestructura nacional</p>
+        <h2 id="map-title" class="h2">Explora los proyectos por ubicación</h2>
+      </div>
+      <p class="section-head__note">Ubicaciones referenciales a nivel de cabecera municipal, tomadas de notas oficiales de ENATREL. El trazo de línea es esquemático y no representa la ruta técnica.</p>
+    </header>
+
+    <div class="map-ui">
+      <div class="map-ui__filters" role="group" aria-label="Filtrar por tipo">
+        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Todos <span class="chip__n" data-count-for="all"></span></button>
+        <button type="button" class="chip" data-filter="transmision" aria-pressed="false"><i class="dot dot--trans"></i>Transmisión <span class="chip__n" data-count-for="transmision"></span></button>
+        <button type="button" class="chip" data-filter="electrificacion" aria-pressed="false"><i class="dot dot--elec"></i>Electrificación <span class="chip__n" data-count-for="electrificacion"></span></button>
+        <button type="button" class="chip" data-filter="institucional" aria-pressed="false"><i class="dot dot--inst"></i>Institucional <span class="chip__n" data-count-for="institucional"></span></button>
+      </div>
+      <div class="map-ui__body">
+        <div class="map-ui__map">
+          <div id="map" role="region" aria-label="Mapa interactivo de proyectos de ENATREL en Nicaragua"></div>
+          <p class="map-ui__fallback" hidden>No fue posible cargar el mapa. Consulta el listado de proyectos.</p>
+        </div>
+        <ol class="map-ui__list" id="map-list" aria-label="Listado de proyectos en el mapa"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="section services" id="servicios" aria-labelledby="serv-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">Servicios</p>
+        <h2 id="serv-title" class="h2">Energía, conectividad e ingeniería al servicio del país</h2>
+      </div>
+      <p class="section-head__note">Cuatro áreas de servicio público y un catálogo de servicios técnicos especializados para empresas e instituciones.</p>
+    </header>
+
+    <div class="areas">
+      <a class="area reveal" href="https://www.enatrel.gob.ni/index.php/transmision-electrica/" target="_blank" rel="noopener">
+        <span class="area__icon"><svg class="ico"><use href="#i-tower"/></svg></span>
+        <span class="area__num">01</span>
+        <h3 class="area__title">Transmisión eléctrica</h3>
+        <p class="area__desc">Operación del SNT en 230, 138 y 69 kV y entrega a distribuidoras y grandes consumidores.</p>
+        <span class="area__go">Conocer más<svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="area reveal" href="https://www.enatrel.gob.ni/index.php/telecomunicaciones/" target="_blank" rel="noopener">
+        <span class="area__icon"><svg class="ico"><use href="#i-fiber"/></svg></span>
+        <span class="area__num">02</span>
+        <h3 class="area__title">Telecomunicaciones</h3>
+        <p class="area__desc">Red Estatal de Fibra Óptica con presencia en 136 municipios: internet de banda ancha y datos.</p>
+        <span class="area__go">Conocer más<svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="area reveal" href="https://www.enatrel.gob.ni/index.php/cobertura-electrica/" target="_blank" rel="noopener">
+        <span class="area__icon"><svg class="ico"><use href="#i-home-bolt"/></svg></span>
+        <span class="area__num">03</span>
+        <h3 class="area__title">Electrificación y cobertura</h3>
+        <p class="area__desc">Proyectos de electrificación rural y urbana para llevar el servicio eléctrico a cada hogar.</p>
+        <span class="area__go">Conocer más<svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="area reveal" href="https://www.enatrel.gob.ni/25689-2/" target="_blank" rel="noopener">
+        <span class="area__icon"><svg class="ico"><use href="#i-car"/></svg></span>
+        <span class="area__num">04</span>
+        <h3 class="area__title">Alumbrado y movilidad eléctrica</h3>
+        <p class="area__desc">Alumbrado público LED y red de puestos de carga para vehículos eléctricos.</p>
+        <span class="area__go">Conocer más<svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+
+    <div class="catalog reveal" id="servicios-tecnicos">
+      <div class="catalog__head">
+        <h3 class="h3">Servicios técnicos especializados</h3>
+        <a class="link-arrow" href="https://www.enatrel.gob.ni/27233-2/" target="_blank" rel="noopener">Catálogo completo <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Categorías de servicios técnicos">
+        <button role="tab" id="tab-trafo" aria-controls="panel-trafo" aria-selected="true" tabindex="0"><svg class="ico"><use href="#i-transformer"/></svg>Transformadores</button>
+        <button role="tab" id="tab-emec" aria-controls="panel-emec" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-gear"/></svg>Electromecánicos</button>
+        <button role="tab" id="tab-elec" aria-controls="panel-elec" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-bolt"/></svg>Eléctricos</button>
+        <button role="tab" id="tab-tel" aria-controls="panel-tel" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-antenna"/></svg>Telecomunicaciones</button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-trafo" aria-labelledby="tab-trafo">
+        <figure class="tabpanel__media"><img loading="lazy" src="assets/img/servicio-transformador-potencia.jpg" alt="Montaje de un transformador de potencia." width="800" height="533"></figure>
+        <ul class="svc-list">
+          <li><a href="https://www.enatrel.gob.ni/portfolio/montaje-y-puesta-en-servicio-de-transformadores-de-potencia-y-media-tension/" target="_blank" rel="noopener">Montaje y puesta en servicio de transformadores de potencia y media tensión</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/diagnostico-de-transformadores-de-potencia-de-media-tension/" target="_blank" rel="noopener">Diagnóstico de transformadores de potencia de media tensión</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/mantenimiento-general-de-transformadores-de-distribucion/" target="_blank" rel="noopener">Mantenimiento general de transformadores de distribución</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/mantenimiento-mediano-de-transformadores-de-distribucion/" target="_blank" rel="noopener">Mantenimiento mediano de transformadores de distribución</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/mantenimiento-menor-de-transformadores-de-distribucion/" target="_blank" rel="noopener">Mantenimiento menor de transformadores de distribución</a></li>
+        </ul>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-emec" aria-labelledby="tab-emec" hidden>
+        <figure class="tabpanel__media"><img loading="lazy" src="assets/img/servicio-protecciones-control.jpg" alt="Técnicos revisando gabinetes de protección y control." width="800" height="527"></figure>
+        <ul class="svc-list">
+          <li><a href="https://www.enatrel.gob.ni/portfolio/mantenimiento-preventivo-correctivo-y-montaje-de-sistemas-de-protecciones-y-control/" target="_blank" rel="noopener">Mantenimiento preventivo, correctivo y montaje de sistemas de protecciones y control</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/mantenimiento-de-maquinas-rotatorias/" target="_blank" rel="noopener">Mantenimiento de máquinas rotatorias</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/mantenimiento-de-subestaciones-electricas/" target="_blank" rel="noopener">Mantenimiento de subestaciones eléctricas</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/mecanizacion-electrica-de-armarios-para-proteccion-y-control/" target="_blank" rel="noopener">Mecanización eléctrica de armarios para protección y control</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/mantenimiento-e-instalacion-de-ups-online/" target="_blank" rel="noopener">Mantenimiento e instalación de UPS online</a></li>
+        </ul>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-elec" aria-labelledby="tab-elec" hidden>
+        <figure class="tabpanel__media"><img loading="lazy" src="assets/img/servicio-lineas-tendido.jpg" alt="Cuadrilla de ENATREL realizando trabajos de tendido en una línea." width="800" height="600"></figure>
+        <ul class="svc-list">
+          <li><a href="https://www.enatrel.gob.ni/portfolio/diseno-y-construccion-de-lineas-de-transmision/" target="_blank" rel="noopener">Diseño y construcción de líneas de transmisión</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/mantenimiento-a-lineas-de-transmision-electrica/" target="_blank" rel="noopener">Mantenimiento a líneas de transmisión eléctrica</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/diseno-y-construccion-de-redes-de-media-y-baja-tension/" target="_blank" rel="noopener">Diseño y construcción de redes de media y baja tensión</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/estudios-electricos/" target="_blank" rel="noopener">Estudios eléctricos</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/estudios-de-eficiencia-energetica-y-estudio-termografico/" target="_blank" rel="noopener">Estudios de eficiencia energética y termográficos</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/certificacion-de-sistemas-de-medicion-comercial/" target="_blank" rel="noopener">Certificación de sistemas de medición comercial</a></li>
+        </ul>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-tel" aria-labelledby="tab-tel" hidden>
+        <figure class="tabpanel__media"><img loading="lazy" src="assets/img/servicio-radioenlace.jpg" alt="Torre de telecomunicaciones con antenas de radioenlace." width="800" height="520"></figure>
+        <ul class="svc-list">
+          <li><a href="https://www.enatrel.gob.ni/portfolio/transito-ip/" target="_blank" rel="noopener">Tránsito IP</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/arrendamiento-de-fibra-oscura-2/" target="_blank" rel="noopener">Arrendamiento de fibra oscura</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/servicios-de-equipos-de-radiocomunicacion-de-2-vias/" target="_blank" rel="noopener">Equipos de radiocomunicación de 2 vías</a></li>
+          <li><a href="https://www.enatrel.gob.ni/portfolio/radio-enlaces/" target="_blank" rel="noopener">Radioenlaces</a></li>
+        </ul>
+      </div>
+      <div class="catalog__cta">
+        <p>¿Su empresa o institución requiere un servicio técnico?</p>
+        <a class="btn btn--primary" href="#contacto" data-subject="Solicitud de servicio técnico">Solicitar información<svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTICIAS ============ -->
+<section class="section news" id="noticias" aria-labelledby="news-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">Noticias</p>
+        <h2 id="news-title" class="h2">Actualidad institucional</h2>
+      </div>
+      <a class="link-arrow" href="https://www.enatrel.gob.ni/category/notas-de-prensa/" target="_blank" rel="noopener">Todas las notas de prensa <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </header>
+
+    <div class="news__grid">
+      <article class="story story--lead reveal">
+        <a class="story__link" href="https://www.enatrel.gob.ni/familias-de-san-francisco-libre-atendidas-con-proyecto-de-electrificacion/" target="_blank" rel="noopener">
+          <div class="story__media"><img loading="lazy" src="assets/img/noticia-pochotillo.jpg" alt="Familia de la comunidad Pochotillo en San Francisco Libre." width="768" height="512"></div>
+          <div class="story__body">
+            <p class="story__meta"><span class="story__cat">Electrificación</span><time datetime="2026-12-14">14 dic 2026</time></p>
+            <h3 class="story__title">Familias de San Francisco Libre, atendidas con proyecto de electrificación</h3>
+            <p class="story__excerpt">En la comunidad Pochotillo se atendieron 169 habitantes de 30 viviendas con 1.46 km de red de distribución, financiados por el PNESER.</p>
+            <span class="story__more">Leer nota<svg class="ico"><use href="#i-arrow"/></svg></span>
+          </div>
+        </a>
+      </article>
+
+      <div class="news__list">
+        <article class="story reveal">
+          <a class="story__link" href="https://www.enatrel.gob.ni/colonia-josefa-lainez-en-villa-el-carmen-con-energia-electrica-de-calidad/" target="_blank" rel="noopener">
+            <div class="story__media"><img loading="lazy" src="assets/img/noticia-josefa-lainez.jpg" alt="Vecinos de la Colonia Josefa Laínez en Villa El Carmen." width="768" height="512"></div>
+            <div class="story__body">
+              <p class="story__meta"><span class="story__cat">Electrificación</span><time datetime="2026-12-11">11 dic 2026</time></p>
+              <h3 class="story__title">Colonia Josefa Laínez, en Villa El Carmen, con energía eléctrica de calidad</h3>
+              <p class="story__excerpt">320 habitantes de 57 viviendas atendidos con fondos del PSSEN.</p>
+            </div>
+          </a>
+        </article>
+        <article class="story reveal">
+          <a class="story__link" href="https://www.enatrel.gob.ni/comunidad-el-jocote-en-teustepe-boaco-con-energia-electrica-de-calidad/" target="_blank" rel="noopener">
+            <div class="story__media"><img loading="lazy" src="assets/img/noticia-el-jocote.jpg" alt="Medidores eléctricos instalados en la comunidad El Jocote, Teustepe." width="768" height="512"></div>
+            <div class="story__body">
+              <p class="story__meta"><span class="story__cat">Electrificación</span><time datetime="2026-12-10">10 dic 2026</time></p>
+              <h3 class="story__title">Comunidad El Jocote, en Teustepe, Boaco, con energía eléctrica de calidad</h3>
+              <p class="story__excerpt">3.05 km de red de distribución para 51 viviendas.</p>
+            </div>
+          </a>
+        </article>
+        <article class="story reveal">
+          <a class="story__link" href="https://www.enatrel.gob.ni/comunidad-tom-valle-en-el-viejo-chinandega-con-energia-electrica-de-calidad/" target="_blank" rel="noopener">
+            <div class="story__media"><img loading="lazy" src="assets/img/noticia-tom-valle.jpg" alt="Habitante de la comunidad Tom Valle en El Viejo, Chinandega." width="768" height="512"></div>
+            <div class="story__body">
+              <p class="story__meta"><span class="story__cat">Electrificación</span><time datetime="2026-12-04">04 dic 2026</time></p>
+              <h3 class="story__title">Comunidad Tom Valle, en El Viejo, Chinandega, con energía eléctrica de calidad</h3>
+              <p class="story__excerpt">579 habitantes de 110 viviendas; 7.86 km de red, fondos del PNESER.</p>
+            </div>
+          </a>
+        </article>
+        <article class="story reveal">
+          <a class="story__link" href="https://www.enatrel.gob.ni/comunidad-las-brumas-en-el-tuma-la-daliacon-energia-electrica-de-calidad-2/" target="_blank" rel="noopener">
+            <div class="story__media"><img loading="lazy" src="assets/img/noticia-las-brumas.jpg" alt="Comunidad Las Brumas en El Tuma La Dalia, Matagalpa." width="768" height="512"></div>
+            <div class="story__body">
+              <p class="story__meta"><span class="story__cat">Electrificación</span><time datetime="2026-12-04">04 dic 2026</time></p>
+              <h3 class="story__title">Comunidad Las Brumas, en El Tuma La Dalia, con energía eléctrica de calidad</h3>
+              <p class="story__excerpt">4.16 km de red de distribución para 51 viviendas en Matagalpa.</p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+
+    <ul class="programs" aria-label="Programas e iniciativas">
+      <li><a href="https://www.enatrel.gob.ni/25689-2/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-car"/></svg><span><b>Movilidad eléctrica</b><small>Puestos de carga y noticias</small></span></a></li>
+      <li><a href="https://www.enatrel.gob.ni/premio-produccion-mas-limpia/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-leaf"/></svg><span><b>Premio Producción más Limpia</b><small>Reconocimientos y videos</small></span></a></li>
+      <li><a href="https://www.enatrel.gob.ni/wp-content/uploads/2026/09/inauguraciones-de-luminarias-y-tendido-7-scaled.jpg" target="_blank" rel="noopener"><svg class="ico"><use href="#i-calendar"/></svg><span><b>Calendario de inauguraciones</b><small>Electrificación y alumbrado</small></span></a></li>
+      <li><a href="https://www.enatrel.gob.ni/index.php/matriz-energetica/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chart"/></svg><span><b>Matriz energética</b><small>Generación nacional</small></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TRANSPARENCIA ============ -->
+<section class="section transp" id="transparencia" aria-labelledby="transp-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">Transparencia institucional</p>
+        <h2 id="transp-title" class="h2">Información pública, a un clic</h2>
+      </div>
+      <p class="section-head__note">Procesos de contratación, documentos normativos e informes de inversión publicados por ENATREL.</p>
+    </header>
+
+    <div class="access">
+      <a class="access__tile reveal" href="#licitaciones"><svg class="ico"><use href="#i-gavel"/></svg><b>Licitaciones</b><small>7 procesos publicados en 2026</small></a>
+      <a class="access__tile reveal" href="#documentos"><svg class="ico"><use href="#i-doc"/></svg><b>Documentos</b><small>Leyes y normativas</small></a>
+      <a class="access__tile reveal" href="https://www.enatrel.gob.ni/inversiones-ejecutadas/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chart"/></svg><b>Informes</b><small>Inversiones ejecutadas</small></a>
+      <a class="access__tile reveal" href="https://www.enatrel.gob.ni/oaip/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-book"/></svg><b>Publicaciones oficiales</b><small>OAIP · Biblioteca virtual</small></a>
+    </div>
+
+    <div class="transp__grid">
+      <div class="tenders reveal" id="licitaciones">
+        <div class="tenders__head">
+          <h3 class="h3">Licitaciones 2026</h3>
+          <div class="tenders__filter" role="group" aria-label="Filtrar por modalidad">
+            <button type="button" class="chip chip--sm is-active" data-tf="all" aria-pressed="true">Todas</button>
+            <button type="button" class="chip chip--sm" data-tf="LPI" aria-pressed="false">LPI</button>
+            <button type="button" class="chip chip--sm" data-tf="LPN" aria-pressed="false">LPN</button>
+            <button type="button" class="chip chip--sm" data-tf="LS" aria-pressed="false">LS</button>
+          </div>
+        </div>
+        <ul class="tenders__list">
+          <li data-type="LPI"><a href="https://www.enatrel.gob.ni/wp-content/uploads/2026/05/Aviso-de-Licitacion-LPI-01-2026-PSSEN-ENATREL.pdf" target="_blank" rel="noopener"><span class="tender__code">LPI-01-2026-PSSEN</span><span class="tender__title">Rehabilitación de redes, fase 2</span><span class="tender__doc">Aviso · PDF</span></a></li>
+          <li data-type="LPI"><a href="https://www.enatrel.gob.ni/wp-content/uploads/2026/05/Aviso-de-Licitacion-firmado-LPI-001-2026-PASTEN-ENATREL.pdf" target="_blank" rel="noopener"><span class="tender__code">LPI-001-2026-PASTEN</span><span class="tender__title">Suministro e instalación de sistema contra incendio</span><span class="tender__doc">Aviso · PDF</span></a></li>
+          <li data-type="LPN"><a href="https://www.enatrel.gob.ni/wp-content/uploads/2026/04/Aviso-de-Licitacion-LPN-01-2026-PSSEN-ENATREL-firmado.pdf" target="_blank" rel="noopener"><span class="tender__code">LPN-01-2026-PSSEN</span><span class="tender__title">Construcción de redes e instalación de medidores bicuerpo, fase 2</span><span class="tender__doc">Aviso · PDF</span></a></li>
+          <li data-type="LS"><a href="https://www.enatrel.gob.ni/wp-content/uploads/2026/09/PBC-LS-07-2026-ENATREL.pdf" target="_blank" rel="noopener"><span class="tender__code">LS-07-2026</span><span class="tender__title">Pliego de bases y condiciones para la adquisición de bienes</span><span class="tender__doc">PBC · PDF</span></a></li>
+          <li data-type="LS"><a href="https://www.enatrel.gob.ni/wp-content/uploads/2026/08/PBC-LS-06-2026-ENATREL-VF.pdf" target="_blank" rel="noopener"><span class="tender__code">LS-06-2026</span><span class="tender__title">Servicios de publicidad en canal de televisión nacional</span><span class="tender__doc">PBC · PDF</span></a></li>
+          <li data-type="LS"><a href="https://www.enatrel.gob.ni/wp-content/uploads/2026/08/PBC-LS-05-2026-ENATREL.pdf" target="_blank" rel="noopener"><span class="tender__code">LS-05-2026</span><span class="tender__title">Mantenimiento de estructuras metálicas y señalización vial en oficinas centrales</span><span class="tender__doc">PBC · PDF</span></a></li>
+          <li data-type="LS"><a href="https://www.enatrel.gob.ni/wp-content/uploads/2026/09/Convocatoria-a-Licitacion-LS-01-2026-PASTEN-ENATREL.pdf" target="_blank" rel="noopener"><span class="tender__code">LS-01-2026-PASTEN</span><span class="tender__title">Suministro e instalación de sistema fotovoltaico para CNDC</span><span class="tender__doc">Convocatoria · PDF</span></a></li>
+        </ul>
+        <div class="tenders__foot">
+          <a class="link-arrow" href="https://www.enatrel.gob.ni/licitaciones/" target="_blank" rel="noopener">Ver página de licitaciones <svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline btn--sm" href="https://www.nicaraguacompra.gob.ni/" target="_blank" rel="noopener">Acceder al SISCAE<svg class="ico"><use href="#i-ext"/></svg></a>
+        </div>
+      </div>
+
+      <aside class="transp__side">
+        <div class="docs reveal" id="documentos">
+          <h3 class="h3">Documentos</h3>
+          <ul class="docs__list">
+            <li><a href="https://www.enatrel.gob.ni/wp-content/uploads/2024/04/Ley-No.-583-Ley-Creadora-de-la-Empresa-Nacional-de-Transmision-Electrica-y-sus-Reformas-Digesto-Juridico-2020.pdf" target="_blank" rel="noopener"><svg class="ico"><use href="#i-doc"/></svg><span>Ley N.º 583, Ley Creadora de ENATREL y sus reformas<small>Digesto Jurídico · PDF</small></span></a></li>
+            <li><a href="https://www.enatrel.gob.ni/wp-content/uploads/2024/04/INVERSION-PROYECTOS-DE-TRANSMISION-2007-2023.pdf" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chart"/></svg><span>Inversión en proyectos de transmisión 2007–2023<small>Informe · PDF</small></span></a></li>
+            <li><a href="https://www.enatrel.gob.ni/wp-content/uploads/2024/05/BrochureTransmisionElectrica_compressed.pdf" target="_blank" rel="noopener"><svg class="ico"><use href="#i-book"/></svg><span>Brochure de transmisión eléctrica<small>Publicación · PDF</small></span></a></li>
+            <li><a href="https://www.enatrel.gob.ni/leyes-reglamentos-y-normativas/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gavel"/></svg><span>Leyes, reglamentos y normativas<small>Compendio normativo</small></span></a></li>
+          </ul>
+        </div>
+        <div class="oaip reveal">
+          <p class="eyebrow eyebrow--light">Ley N.º 621</p>
+          <h3 class="h3">Oficina de Acceso a la Información Pública</h3>
+          <p>Recibe solicitudes ciudadanas de información pública del sector eléctrico y administra la Biblioteca Virtual.</p>
+          <p class="oaip__hours"><svg class="ico"><use href="#i-clock"/></svg>Lunes a viernes · 8:00 a.m. – 4:00 p.m.</p>
+          <a class="btn btn--accent btn--sm" href="https://www.enatrel.gob.ni/oaip/" target="_blank" rel="noopener">Solicitar información<svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RRHH ============ -->
+<section class="hr" id="rrhh" aria-labelledby="hr-title">
+  <div class="container hr__inner">
+    <div class="hr__copy">
+      <p class="eyebrow">Recursos humanos</p>
+      <h2 id="hr-title" class="h3">Forma parte del equipo que opera la red eléctrica nacional</h2>
+    </div>
+    <div class="hr__actions">
+      <a class="btn btn--primary" href="https://www.enatrel.gob.ni/27928-2/" target="_blank" rel="noopener">Ver vacantes<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--outline" href="https://www.enatrel.gob.ni/wp-content/uploads/2025/05/Codigo-de-Conducta-y-Resolucion-No-06_PE_03_2011.pdf" target="_blank" rel="noopener">Código de conducta<svg class="ico"><use href="#i-doc"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="section contact" id="contacto" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <p class="eyebrow">Contacto</p>
+      <h2 id="contact-title" class="h2">Estamos para atenderle</h2>
+      <ul class="contact__list">
+        <li><svg class="ico"><use href="#i-pin"/></svg><div><b>Oficinas centrales</b><span>De la rotonda Centroamérica 700 m al oeste, Villa Fontana, Managua, Nicaragua.</span><a href="https://www.openstreetmap.org/search?query=Rotonda%20Centroam%C3%A9rica%2C%20Managua" target="_blank" rel="noopener">Ver en el mapa</a></div></li>
+        <li><svg class="ico"><use href="#i-phone"/></svg><div><b>Teléfonos</b><span><a href="tel:+50522527400">+505 2252-7400</a> · <a href="tel:+50522527500">2252-7500</a></span><span class="muted">Ext. 4000 (Operadora)</span></div></li>
+        <li><svg class="ico"><use href="#i-clock"/></svg><div><b>Atención OAIP</b><span>Lunes a viernes, 8:00 a.m. – 4:00 p.m.</span></div></li>
+      </ul>
+    </div>
+
+    <form class="form reveal" id="contact-form" novalidate>
+      <div class="form__row">
+        <div class="field">
+          <label for="f-name">Nombre completo</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <p class="field__err" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Correo electrónico</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <p class="field__err" id="e-email"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-topic">Tema</label>
+        <select id="f-topic" name="topic" required>
+          <option value="">Seleccione un tema</option>
+          <option>Consulta general</option>
+          <option>Solicitud de servicio técnico</option>
+          <option>Licitaciones y proveedores</option>
+          <option>Telecomunicaciones</option>
+          <option>Recursos humanos</option>
+        </select>
+        <p class="field__err" id="e-topic"></p>
+      </div>
+      <div class="field">
+        <label for="f-msg">Mensaje</label>
+        <textarea id="f-msg" name="message" rows="5" required></textarea>
+        <p class="field__err" id="e-msg"></p>
+      </div>
+      <label class="check"><input type="checkbox" name="privacy" id="f-privacy" required><span>He leído el <button type="button" class="linklike" data-open="privacy">aviso de privacidad</button>.</span></label>
+      <p class="field__err" id="e-privacy"></p>
+      <div class="form__foot">
+        <button class="btn btn--primary" type="submit">Enviar mensaje<svg class="ico"><use href="#i-arrow"/></svg></button>
+        <p class="form__note">Prototipo: el envío se integrará al sistema de atención institucional.</p>
+      </div>
+      <div class="form__ok" role="status" aria-live="polite" hidden></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ SECTOR ============ -->
+<section class="sector" aria-label="Instituciones del sector eléctrico">
+  <div class="container sector__inner">
+    <p class="eyebrow">Sector eléctrico</p>
+    <ul class="sector__list">
+      <li><a href="https://www.mem.gob.ni/" target="_blank" rel="noopener">MEM<small>Ministerio de Energía y Minas</small></a></li>
+      <li><a href="https://www.ine.gob.ni/" target="_blank" rel="noopener">INE<small>Instituto Nicaragüense de Energía</small></a></li>
+      <li><a href="https://www.cndc.org.ni/" target="_blank" rel="noopener">CNDC<small>Centro Nacional de Despacho de Carga</small></a></li>
+      <li><a href="https://enel.gob.ni/" target="_blank" rel="noopener">ENEL<small>Empresa Nicaragüense de Electricidad</small></a></li>
+      <li><a href="https://www.disnorte-dissur.com.ni/" target="_blank" rel="noopener">Disnorte-Dissur<small>Distribuidoras</small></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" aria-labelledby="footer-title">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <h2 id="footer-title" class="footer__name">ENATREL</h2>
+        <p>Empresa Nacional de Transmisión Eléctrica. Empresa pública del Estado de Nicaragua, creada por la Ley N.º 583.</p>
+        <ul class="social" aria-label="Redes sociales oficiales">
+          <li><a href="https://www.facebook.com/enatrel" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="#i-fb"/></svg></a></li>
+          <li><a href="https://www.instagram.com/enatrel_nic/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a></li>
+          <li><a href="https://www.youtube.com/channel/UC7I0B5bUcxOheBkqOMspY3w" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ico"><use href="#i-yt"/></svg></a></li>
+          <li><a href="https://twitter.com/ENATREL1" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg class="ico"><use href="#i-x"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/company/enatrel/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico"><use href="#i-in"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@enatrel" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a></li>
+        </ul>
+      </div>
+      <nav class="footer__nav" aria-label="Navegación secundaria">
+        <div>
+          <h3>Institución</h3>
+          <ul>
+            <li><a href="#institucion">Quiénes somos</a></li>
+            <li><a href="https://www.enatrel.gob.ni/mision-vision-y-valor/" target="_blank" rel="noopener">Misión y visión</a></li>
+            <li><a href="https://www.enatrel.gob.ni/marco-juridico-2/" target="_blank" rel="noopener">Marco jurídico</a></li>
+            <li><a href="#rrhh">Recursos humanos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Gestión</h3>
+          <ul>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#mapa">Mapa de infraestructura</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#noticias">Noticias</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Transparencia</h3>
+          <ul>
+            <li><a href="#licitaciones">Licitaciones</a></li>
+            <li><a href="#documentos">Documentos</a></li>
+            <li><a href="https://www.enatrel.gob.ni/oaip/" target="_blank" rel="noopener">OAIP</a></li>
+            <li><a href="https://email.enatrel.gob.ni:447/" target="_blank" rel="noopener">Web Mail</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <address>
+            Villa Fontana, Managua<br>
+            <a href="tel:+50522527400">+505 2252-7400</a><br>
+            <a href="#contacto">Formulario de contacto</a>
+          </address>
+        </div>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Empresa Nacional de Transmisión Eléctrica. Todos los derechos reservados.</p>
+      <ul>
+        <li><button type="button" class="linklike" data-open="privacy">Aviso de privacidad</button></li>
+        <li><button type="button" class="linklike" data-open="credits">Créditos de imágenes</button></li>
+        <li><a href="admin.html">Acceso administradores</a></li>
+      </ul>
+    </div>
+    <p class="footer__proposal">Propuesta conceptual independiente elaborada por <b>kawoq</b>. No constituye un sitio oficial ni una iniciativa de ENATREL. Contenidos y cifras tomados del portal público enatrel.gob.ni.</p>
+  </div>
+</footer>
+
+<!-- ============ DIALOGS ============ -->
+<dialog class="modal" id="dlg-privacy" aria-labelledby="dlg-privacy-title">
+  <div class="modal__head">
+    <h2 id="dlg-privacy-title" class="h3">Aviso de privacidad</h2>
+    <button type="button" class="modal__close" data-dismiss aria-label="Cerrar"><svg class="ico"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="modal__body">
+    <p class="badge badge--ph">Texto de referencia para la propuesta</p>
+    <p>Este espacio está reservado para el aviso de privacidad oficial de ENATREL, que deberá ser redactado y aprobado por la institución conforme a la legislación nicaragüense vigente.</p>
+    <p>Como estructura sugerida, el aviso debería indicar: responsable del tratamiento, finalidad de los datos recabados en formularios, plazo de conservación, derechos de las personas usuarias y canal para ejercerlos.</p>
+    <p>Este prototipo no almacena ni transmite los datos ingresados en el formulario de contacto.</p>
+  </div>
+</dialog>
+
+<dialog class="modal" id="dlg-credits" aria-labelledby="dlg-credits-title">
+  <div class="modal__head">
+    <h2 id="dlg-credits-title" class="h3">Créditos de imágenes</h2>
+    <button type="button" class="modal__close" data-dismiss aria-label="Cerrar"><svg class="ico"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="modal__body">
+    <ul class="credits">
+      <li><b>Torre de transmisión (portada)</b> — “Power line Granada - Managua - Leon 3”, HighVoltage 5576, <a href="https://commons.wikimedia.org/wiki/File:Power_line_Granada_-_Managua_-_Leon_3.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0.</li>
+      <li><b>Subestación (proyecto Aeropuerto, referencial)</b> — “Subestacion Managua sur”, HighVoltage 5576, <a href="https://commons.wikimedia.org/wiki/File:Subestacion_Managua_sur.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0.</li>
+      <li><b>Fotografías institucionales</b> — Archivo público de <a href="https://www.enatrel.gob.ni/" target="_blank" rel="noopener">enatrel.gob.ni</a> (servicios, proyectos y notas de prensa).</li>
+      <li><b>Mapa</b> — © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, mediante Leaflet.</li>
+    </ul>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script src="assets/data.js?v=2" defer></script>
+<script src="script.js?v=2" defer></script>
+<script src="assets/cms/config.js?v=4" defer></script>
+<script src="assets/cms/cms.js?v=5" defer></script>
+<script src="assets/cms/public.js?v=5" defer></script>
+</body>
+</html>

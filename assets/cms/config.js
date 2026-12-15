@@ -1,0 +1,11 @@
+/* =========================================================================
+   Configuración del panel de noticias
+   - Vacío  → modo DEMO (login simulado, datos en este navegador).
+   - Lleno  → modo SUPABASE (usuarios reales, datos compartidos).
+   Use la clave pública "anon" / "publishable" del proyecto
+   (Supabase → Project Settings → API). NUNCA la clave service_role.
+   ========================================================================= */
+window.ENATREL_CMS_CONFIG = {
+  supabaseUrl: "",
+  supabaseAnonKey: ""
+};
